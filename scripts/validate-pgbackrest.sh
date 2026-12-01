@@ -30,7 +30,7 @@ process-max=2
 log-level-console=warn
 
 [eurtisan]
-pg1-path=/var/lib/postgresql/data
+pg1-path=/var/lib/postgresql/19/docker
 pg1-user=eurtisan
 EOF
 chmod 0644 "$CONFIG_FILE"
@@ -52,7 +52,7 @@ start_database() {
     -e POSTGRES_PASSWORD=validation-only \
     -e POSTGRES_DB=eurtisan \
     -e PGBACKREST_REPO1_CIPHER_PASS="$CIPHER_PASS" \
-    -v "$DATA_VOLUME:/var/lib/postgresql/data" \
+    -v "$DATA_VOLUME:/var/lib/postgresql" \
     -v "$REPO_VOLUME:/var/lib/pgbackrest" \
     -v "$SPOOL_VOLUME:/var/spool/pgbackrest" \
     -v "$CONFIG_FILE:/etc/pgbackrest/pgbackrest.conf:ro" \
@@ -98,12 +98,12 @@ docker rm "$CONTAINER" >/dev/null
 
 docker run --rm --user root \
   -e PGBACKREST_REPO1_CIPHER_PASS="$CIPHER_PASS" \
-  -v "$DATA_VOLUME:/var/lib/postgresql/data" \
+  -v "$DATA_VOLUME:/var/lib/postgresql" \
   -v "$REPO_VOLUME:/var/lib/pgbackrest" \
   -v "$SPOOL_VOLUME:/var/spool/pgbackrest" \
   -v "$CONFIG_FILE:/etc/pgbackrest/pgbackrest.conf:ro" \
   "$IMAGE" sh -ec \
-  'find /var/lib/postgresql/data -mindepth 1 -delete; chown postgres:postgres /var/lib/postgresql/data; exec su-exec postgres pgbackrest --stanza=eurtisan --type=time --target="$1" --target-action=promote restore' \
+  'find /var/lib/postgresql/19/docker -mindepth 1 -delete; chown postgres:postgres /var/lib/postgresql/19/docker; exec gosu postgres pgbackrest --stanza=eurtisan --type=time --target="$1" --target-action=promote restore' \
   sh "$TARGET_TIME" >/dev/null
 
 start_database

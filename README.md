@@ -30,7 +30,7 @@ Eurtisan connects European makers with European buyers. It is built as a product
 | Forms | TanStack Form |
 | Validation | Zod |
 | Auth | Better Auth (session-based, mounted at `/api/auth/$`) |
-| Database | PostgreSQL 16 |
+| Database | PostgreSQL 19 |
 | ORM / Migrations | Drizzle ORM + Drizzle Kit |
 | Search | Meilisearch |
 | Payments | Mollie (connect + hosted checkout) |
@@ -124,7 +124,7 @@ Eurtisan connects European makers with European buyers. It is built as a product
 ├── docker-compose.yml    # Local dev services (app, postgres, search, mail)
 ├── docker-compose.staging.yml
 ├── docker-compose.prod.yml
-├── Dockerfile.postgres   # Pinned PostgreSQL 16 + pgBackRest runtime
+├── Dockerfile.postgres   # Pinned PostgreSQL 19 + pgBackRest runtime
 ├── Makefile              # Standardized workflows
 └── Caddyfile             # Production reverse proxy
 ```

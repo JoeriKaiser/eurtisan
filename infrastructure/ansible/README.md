@@ -134,7 +134,7 @@ inventory/
 
 Systemd timers replace the old cron job. A nightly logical backup writes a
 PostgreSQL custom-format dump, records a checksum, restores it into a disposable
-PostgreSQL 16 container, and checks critical tables before retention or upload.
+PostgreSQL 19 container, and checks critical tables before retention or upload.
 Encrypted pgBackRest full/differential backups provide the physical base backups
 required for continuous WAL/PITR.
 

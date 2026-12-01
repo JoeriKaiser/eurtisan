@@ -187,7 +187,7 @@
       - pgbackrest_process_max | int <= 8
       - backup_logical_cipher_pass | default('') | string | length >= 32
       - pgbackrest_repository_type in ['posix', 's3']
-      - postgres_verify_image is match('^postgres:16-alpine@sha256:[a-f0-9]{64}$')
+      - postgres_verify_image is match('^postgres:19@sha256:[a-f0-9]{64}$')
     fail_msg: "Backup retention, logical encryption, archive timeout, repository type, process count, or verification image is invalid"
   tags: [always, preflight, backup]
 

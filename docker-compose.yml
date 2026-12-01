@@ -1,6 +1,6 @@
 services:
   db-test:
-    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    image: postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     container_name: eurtisan-postgres-test
     profiles:
       - test
@@ -20,7 +20,7 @@ services:
       - eurtisan
 
   db:
-    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    image: postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     container_name: eurtisan-postgres
     restart: "no"
     ports:
@@ -30,7 +30,7 @@ services:
       POSTGRES_PASSWORD: eurtisan
       POSTGRES_DB: eurtisan
     volumes:
-      - eurtisan_postgres_data:/var/lib/postgresql/data
+      - eurtisan_postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U eurtisan"]
       interval: 5s
@@ -40,7 +40,7 @@ services:
       - eurtisan
 
   meilisearch:
-    image: getmeili/meilisearch:v1.55.0@sha256:ff546679970126f8822e15d1b6a06bfbff1f2ce2e43f810cfb5258012f92de5c
+    image: getmeili/meilisearch:v1.59.0@sha256:159db8c7967f7443f7f4b73fe0382e31cbdc27727641d9867d246c71685ad0e5
     container_name: eurtisan-meilisearch
     restart: "no"
     ports:
@@ -59,7 +59,7 @@ services:
       - eurtisan
 
   mailpit:
-    image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
     container_name: eurtisan-mailpit
     restart: "no"
     ports:
@@ -75,7 +75,7 @@ services:
       - eurtisan
 
   garage:
-    image: dxflrs/garage:v2.4.1@sha256:9c96caa2612d3411acc5b0e6701fb238dbfba33e533a6d7d3d811a4b12d0d020
+    image: dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013
     container_name: eurtisan-garage
     restart: "no"
     ports:
@@ -97,7 +97,7 @@ services:
       start_period: 10s
 
   imgproxy:
-    image: darthsim/imgproxy:v4.0.18@sha256:03aec6708216c3e017d7ad3fb08eba11d6b83be65556262f8d6cd72803fefeb6
+    image: darthsim/imgproxy:v4.0.25@sha256:cad8bfc8031d75efaeab622454f62a3e10dd1fe3a21056d40ab67aed812388cb
     container_name: eurtisan-imgproxy
     restart: "no"
     ports:
@@ -190,7 +190,7 @@ services:
     command: bun run job:email-outbox-worker
 
   cloudflared:
-    image: cloudflare/cloudflared:2024.10.0
+    image: cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
     restart: unless-stopped
     profiles:
       - sandbox

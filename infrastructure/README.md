@@ -7,7 +7,7 @@ Provider-agnostic IaC for deploying Eurtisan on Ubuntu 24.04 VPS hosts. Full pro
 | Component | Role |
 |---|---|
 | **Ansible** (`ansible/`) | Host hardening, Docker setup, signed image build/promotion, Compose rollout, systemd backups |
-| **Docker Compose** | `app`, consolidated `worker` (all scheduled jobs), PostgreSQL 16 + pgBackRest, Meilisearch, imgproxy; plus Garage, Mailpit, and self-hosted release registry on staging |
+| **Docker Compose** | `app`, consolidated `worker` (all scheduled jobs), PostgreSQL 19 + pgBackRest, Meilisearch, imgproxy; plus Garage, Mailpit, and self-hosted release registry on staging |
 | **Caddy / Traefik** | Automatic HTTPS in production (Caddy) or Coolify proxy integration in staging (Traefik) |
 | **Observability** (`observability/`) | Grafana, Prometheus, Alertmanager, Loki, Alloy, and optional Tempo (`full-obs` profile); on-demand on staging |
 
