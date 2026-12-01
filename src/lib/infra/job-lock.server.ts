@@ -12,7 +12,7 @@ import { Client } from 'pg'
 
 import { buildPoolConfig } from './db-pool-config'
 
-const LOCK_IDS: Record<string, number> = {
+const LOCK_IDS = {
   'inventory-cleanup': 1001,
   'session-cleanup': 1002,
   'cart-cleanup': 1003,
@@ -32,7 +32,8 @@ const LOCK_IDS: Record<string, number> = {
   'shop-profile-completeness': 1017,
   'notification-cleanup': 1018,
   'notification-digest': 1019,
-}
+  'return-expiry-cleanup': 1020,
+} as const satisfies Record<string, number>
 
 export type JobName = keyof typeof LOCK_IDS
 

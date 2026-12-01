@@ -12,8 +12,8 @@ afterEach(() => {
 })
 
 describe('Worker Registry', () => {
-  it('registers all 19 production background jobs', () => {
-    expect(ALL_BACKGROUND_JOBS).toHaveLength(19)
+  it('registers all 20 production background jobs', () => {
+    expect(ALL_BACKGROUND_JOBS).toHaveLength(20)
 
     const expectedJobs = [
       'inventory-cleanup',
@@ -35,6 +35,7 @@ describe('Worker Registry', () => {
       'sendcloud-reconciliation',
       'sendcloud-retention-cleanup',
       'shop-profile-completeness',
+      'return-expiry-cleanup',
     ]
 
     const registeredNames = ALL_BACKGROUND_JOBS.map((j) => j.name)
@@ -65,7 +66,7 @@ describe('Worker Registry', () => {
     const excludeFiltered = filterBackgroundJobs({
       exclude: ['cart-cleanup', 'session-cleanup'],
     })
-    expect(excludeFiltered).toHaveLength(17)
+    expect(excludeFiltered).toHaveLength(18)
     expect(excludeFiltered.some((j) => j.name === 'cart-cleanup')).toBe(false)
   })
 })

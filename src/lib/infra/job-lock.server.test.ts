@@ -51,6 +51,11 @@ describe('withJobLock', () => {
     }
   })
 
+  it('acquires and releases the return-expiry-cleanup advisory lock', async () => {
+    const result = await withJobLock('return-expiry-cleanup', async () => 'closed')
+    expect(result).toBe('closed')
+  })
+
   it('releases the lock after the callback throws so a second attempt can succeed', async () => {
     await expect(
       withJobLock('session-cleanup', async () => {

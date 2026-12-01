@@ -43,6 +43,7 @@
     "db:encrypt-sensitive-columns": "bun run src/db/migrate-encrypt-sensitive-columns.ts",
     "db:encrypt-jsonb-columns": "bun run src/db/migrate-encrypt-jsonb-columns.ts",
     "job:sendcloud-retention-cleanup": "bun run scripts/run-validated-job.ts src/jobs/sendcloud-retention-cleanup.ts",
+    "job:return-expiry-cleanup": "bun run scripts/run-validated-job.ts src/jobs/return-expiry-cleanup.ts",
     "job:worker-daemon": "bun run scripts/run-validated-job.ts src/jobs/worker-daemon.ts",
     "worker": "bun run scripts/run-validated-job.ts src/jobs/worker-daemon.ts",
     "db:studio": "drizzle-kit studio",
