@@ -47,6 +47,7 @@ import {
   releaseHeldPayouts,
 } from '#/lib/payout-reconciliation.server'
 import { purgeOldSearchEvents } from '#/lib/search/analytics.server'
+import { closeExpiredReturnRequestsQuery } from '#/lib/returns/operations.server'
 import { reconcileSendcloudShipments } from '#/lib/sendcloud-reconciliation.server'
 import { cleanupSendcloudWebhookEvents } from '#/lib/sendcloud-retention-cleanup.server'
 import { getShopProfileCompletenessSamples } from '#/lib/shops/public-profile.server'
@@ -369,6 +370,21 @@ export const ALL_BACKGROUND_JOBS: readonly JobRunnerDefinition[] = [
         job: 'shop-profile-completeness',
         shopCount: samples.length,
       })
+    },
+  },
+  {
+    name: 'return-expiry-cleanup',
+    getIntervalMs: () =>
+      Number.parseInt(process.env.RETURN_EXPIRY_CLEANUP_INTERVAL_MS ?? '86400000', 10),
+    tick: async () => {
+      const batchSize = Number.parseInt(process.env.RETURN_EXPIRY_CLEANUP_BATCH_SIZE ?? '100', 10)
+      const closedCount = await closeExpiredReturnRequestsQuery(batchSize)
+      if (closedCount > 0) {
+        logger.info(`[return-expiry-cleanup] Closed ${closedCount} expired return request(s)`, {
+          job: 'return-expiry-cleanup',
+          closedCount,
+        })
+      }
     },
   },
 ]

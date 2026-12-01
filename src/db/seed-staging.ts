@@ -9,13 +9,15 @@
  *   bun run src/db/seed-staging.ts
  *
  * Or via Makefile:
- *   make staging-seed
+ *   make db-staging-seed
  */
 
 import { randomBytes, scryptSync } from 'node:crypto'
-import { eq, like } from 'drizzle-orm'
+import { eq, inArray, like } from 'drizzle-orm'
 import { pool } from '../db.ts'
 import { db } from './index.ts'
+import { recalcPlatformOrderTree } from '../lib/financial-totals.server.ts'
+import { createInvoicesForPlatformOrder } from '../lib/invoices.server.ts'
 import {
   configureProductsIndex,
   populateProductsIndex,
@@ -180,9 +182,11 @@ const STAGING_CITIES = ['Amsterdam', 'Antwerp', 'Berlin', 'Lille', 'Lisbon', 'Mi
 let addressCounter = 0
 function makeAddress(): Record<string, unknown> {
   addressCounter += 1
+  const street = `${randomInteger(1, 240)} Artisan Street`
   return {
     name: `Staging Customer ${String(addressCounter).padStart(3, '0')}`,
-    line1: `${randomInteger(1, 240)} Artisan Street`,
+    street,
+    line1: street,
     line2: random() < 0.3 ? `Studio ${randomInteger(1, 20)}` : undefined,
     city: pick(STAGING_CITIES),
     postalCode: String(randomInteger(10_000, 99_999)),
@@ -972,6 +976,72 @@ async function seedProducts(
 // 7. Orders, Items, Reviews & Disputes (idempotent via onConflictDoNothing)
 // ═══════════════════════════════════════════════════════════════════════════
 
+const INVOICE_ELIGIBLE_ORDER_STATUSES = new Set([
+  'paid',
+  'processing',
+  'shipped',
+  'delivered',
+  'completed',
+  'disputed',
+  'refunded',
+])
+
+/**
+ * Ensures seeded orders have derived financial totals and complete invoice sets.
+ * Safe to re-run: skips platform orders whose shop orders already have invoices.
+ */
+async function ensureStagingOrderFinancials(customerId: string): Promise<void> {
+  const customerOrders = await db
+    .select({ id: schema.platformOrder.id, status: schema.platformOrder.status })
+    .from(schema.platformOrder)
+    .where(eq(schema.platformOrder.userId, customerId))
+
+  if (customerOrders.length === 0) return
+
+  const eligibleOrderIds = customerOrders
+    .filter((o) => INVOICE_ELIGIBLE_ORDER_STATUSES.has(o.status))
+    .map((o) => o.id)
+
+  if (eligibleOrderIds.length === 0) return
+
+  const shopOrderRows = await db
+    .select({ id: schema.shopOrder.id, platformOrderId: schema.shopOrder.platformOrderId })
+    .from(schema.shopOrder)
+    .where(inArray(schema.shopOrder.platformOrderId, eligibleOrderIds))
+
+  const shopOrderIds = shopOrderRows.map((so) => so.id)
+  const existingInvoices =
+    shopOrderIds.length > 0
+      ? await db
+          .select({ shopOrderId: schema.invoices.shopOrderId })
+          .from(schema.invoices)
+          .where(inArray(schema.invoices.shopOrderId, shopOrderIds))
+      : []
+
+  const invoicedShopOrders = new Set(existingInvoices.map((inv) => inv.shopOrderId))
+  const ordersMissingInvoices = new Set<string>()
+  for (const so of shopOrderRows) {
+    if (!invoicedShopOrders.has(so.id)) {
+      ordersMissingInvoices.add(so.platformOrderId)
+    }
+  }
+
+  let generatedCount = 0
+  for (const orderId of ordersMissingInvoices) {
+    await db.transaction(async (tx) => {
+      await recalcPlatformOrderTree(tx, orderId)
+      await createInvoicesForPlatformOrder(orderId, tx)
+    })
+    generatedCount += 1
+  }
+
+  if (generatedCount > 0) {
+    console.log(
+      `  → Recalculated totals and generated invoices for ${generatedCount} platform order(s)`,
+    )
+  }
+}
+
 async function seedOrders(
   users: (typeof schema.user.$inferSelect)[],
   shops: (typeof schema.shop.$inferSelect)[],
@@ -985,14 +1055,15 @@ async function seedOrders(
     return
   }
 
-  // Idempotent: skip if customer already has orders
+  // Idempotent: skip creating orders if customer already has orders, but still backfill missing invoices
   const existingOrders = await db
     .select({ id: schema.platformOrder.id })
     .from(schema.platformOrder)
     .where(eq(schema.platformOrder.userId, customer.id))
     .limit(1)
   if (existingOrders.length > 0) {
-    console.log('  → Orders already exist for this customer, skipping.')
+    console.log('  → Orders already exist for this customer, skipping creation.')
+    await ensureStagingOrderFinancials(customer.id)
     return
   }
 
@@ -1073,8 +1144,8 @@ async function seedOrders(
       id: platformOrderId,
       orderNumber: nextStagingOrderNumber(),
       userId: customer.id,
-      shippingAddress: makeAddress(),
-      billingAddress: makeAddress(),
+      shippingAddress: encryptJsonb(makeAddress()),
+      billingAddress: encryptJsonb(makeAddress()),
       totalCents,
       status: scenario.status,
       cancelledAt: scenario.status === 'cancelled' ? orderDate : undefined,
@@ -1192,6 +1263,15 @@ async function seedOrders(
       db.insert(schema.disputeMessage).values(c).onConflictDoNothing(),
     ),
   )
+
+  for (const po of platformOrders) {
+    const orderId = po.id
+    if (!orderId) continue
+    await db.transaction(async (tx) => {
+      await recalcPlatformOrderTree(tx, orderId)
+    })
+  }
+  await ensureStagingOrderFinancials(customer.id)
 
   console.log(
     `  → ${platformOrders.length} orders, ${orderItems.length} items, ${reviews.length} reviews, ${disputes.length} disputes`,
