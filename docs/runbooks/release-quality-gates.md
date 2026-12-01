@@ -37,7 +37,7 @@ make e2e
 
 Local, staging, and production Compose dependencies used by these gates are version-and-digest pinned. Update a digest only after reviewing the upstream release and rerunning the complete gate set.
 
-`make db-migrate-fresh` starts an ephemeral PostgreSQL 16 container on the local Compose network, applies the complete committed migration chain, verifies critical tables and the Drizzle journal, and removes the database even on failure.
+`make db-migrate-fresh` starts an ephemeral PostgreSQL 19 container on the local Compose network, applies the complete committed migration chain, verifies critical tables and the Drizzle journal, and removes the database even on failure.
 
 ## Pull-request feedback budget
 

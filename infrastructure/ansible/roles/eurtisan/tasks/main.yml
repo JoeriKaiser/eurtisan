@@ -124,8 +124,8 @@
           - sh
           - -ec
           - >-
-            test "$(postgres --version)" = "postgres (PostgreSQL) 16.15";
-            test "$(pgbackrest version)" = "pgBackRest 2.58.0"
+            test "$(postgres --version)" = "postgres (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)";
+            test "$(pgbackrest version)" = "pgBackRest 2.60.1"
       delegate_to: localhost
       become: false
       changed_when: false
@@ -165,8 +165,8 @@
           - sh
           - -ec
           - >-
-            test "$(postgres --version)" = "postgres (PostgreSQL) 16.15";
-            test "$(pgbackrest version)" = "pgBackRest 2.58.0"
+            test "$(postgres --version)" = "postgres (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)";
+            test "$(pgbackrest version)" = "pgBackRest 2.60.1"
       changed_when: false
   always:
     - name: Remove transferred pgBackRest image archive
@@ -268,8 +268,8 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    owner: "70"
-    group: "70"
+    owner: "999"
+    group: "999"
     mode: "0750"
   loop:
     - "{{ pgbackrest_repository_host_path }}"

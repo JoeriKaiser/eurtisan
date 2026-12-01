@@ -6,7 +6,7 @@ Eurtisan keeps two independent PostgreSQL recovery formats:
 
 1. A nightly GPG-encrypted custom-format logical dump in
    `/opt/eurtisan/backups/logical/eurtisan-YYYYMMDD-HHMMSS.dump.gpg`. It is
-   decrypted as a stream, restored into a disposable PostgreSQL 16 container,
+   decrypted as a stream, restored into a disposable PostgreSQL 19 container,
    and checked for critical tables before it is considered successful.
 2. Encrypted pgBackRest physical backups plus continuous WAL archiving. Staging
    uses an encrypted local repository to exercise the mechanism. Production is
@@ -75,7 +75,7 @@ Use `eurtisan-db` instead of `eurtisan-db-staging` in production.
 ## Logical restore verification
 
 Never pipe a dump into the existing production database. Restore into a new,
-isolated PostgreSQL 16 instance first:
+isolated PostgreSQL 19 instance first:
 
 ```bash
 set -a
@@ -89,7 +89,7 @@ docker run -d --rm --name eurtisan-logical-restore \
   -e POSTGRES_USER=verify \
   -e POSTGRES_PASSWORD=verify-only \
   -e POSTGRES_DB=verify_restore \
-  postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+  postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
 
 until docker exec eurtisan-logical-restore \
   pg_isready -U verify -d verify_restore; do sleep 2; done

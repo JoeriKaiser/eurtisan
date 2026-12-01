@@ -11,7 +11,7 @@ services:
   caddy:
     # Stock Caddy pinned to an immutable digest (see the pinning policy above).
     # The Caddyfile uses only core directives, so no custom proxy build exists.
-    image: caddy:2-alpine@sha256:86deaf5e3d3408a6ccec08fbb79989783dd26e206ae10bcf78a801dc8c9ab794
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     container_name: eurtisan-caddy
     restart: unless-stopped
     ports:
@@ -91,8 +91,8 @@ services:
           memory: 2g
 
   db:
-    # Pinned digest for postgres:16-alpine
-    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    # Pinned digest for postgres:19
+    image: postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     container_name: eurtisan-db
     restart: unless-stopped
     command:
@@ -112,7 +112,7 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?required database password}
       - POSTGRES_DB=${POSTGRES_DB:?required database name}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     networks:
       - db-internal
     healthcheck:
@@ -127,8 +127,8 @@ services:
           memory: 4g
 
   meilisearch:
-    # Pinned digest for getmeili/meilisearch:v1.55.0
-    image: getmeili/meilisearch:v1.55.0@sha256:ff546679970126f8822e15d1b6a06bfbff1f2ce2e43f810cfb5258012f92de5c
+    # Pinned digest for getmeili/meilisearch:v1.59.0
+    image: getmeili/meilisearch:v1.59.0@sha256:159db8c7967f7443f7f4b73fe0382e31cbdc27727641d9867d246c71685ad0e5
     container_name: eurtisan-meilisearch
     restart: unless-stopped
     environment:
@@ -159,8 +159,8 @@ services:
           memory: 2g
 
   imgproxy:
-    # Pinned digest for darthsim/imgproxy:v3
-    image: darthsim/imgproxy:v3@sha256:419f92ee3a3137ddc2552a92ae2f46a97e9b8c22e03f8a6efa0cb217d8db7f45
+    # Pinned digest for darthsim/imgproxy:v4.0.25
+    image: darthsim/imgproxy:v4.0.25@sha256:cad8bfc8031d75efaeab622454f62a3e10dd1fe3a21056d40ab67aed812388cb
     container_name: eurtisan-imgproxy
     restart: unless-stopped
     env_file:

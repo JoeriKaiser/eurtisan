@@ -10,7 +10,7 @@ services:
       - -c
       - full_page_writes=off
     tmpfs:
-      - /var/lib/postgresql/data
+      - /var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U eurtisan"]
       interval: 1s
@@ -27,7 +27,7 @@ services:
       - -c
       - full_page_writes=off
     tmpfs:
-      - /var/lib/postgresql/data
+      - /var/lib/postgresql
     volumes: !override []
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U eurtisan"]

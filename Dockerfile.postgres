@@ -1,17 +1,19 @@
 # syntax=docker/dockerfile:1
-# PostgreSQL 16 with the pgBackRest client required by archive_command and
+# PostgreSQL 19 with the pgBackRest client required by archive_command and
 # physical backup/restore operations. The base image and package version are
 # pinned so the trusted Ansible controller builds a reproducible runtime image.
-FROM postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+FROM postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
 
-ARG PGBACKREST_PACKAGE_VERSION=2.58.0-r0
+ARG PGBACKREST_PACKAGE_VERSION=2.60.1-1.pgdg13+1
 
-RUN apk add --no-cache "pgbackrest=${PGBACKREST_PACKAGE_VERSION}" \
-    && test "$(pgbackrest version)" = "pgBackRest 2.58.0" \
-    && test "$(postgres --version)" = "postgres (PostgreSQL) 16.15"
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends "pgbackrest=${PGBACKREST_PACKAGE_VERSION}" \
+    && rm -rf /var/lib/apt/lists/* \
+    && test "$(pgbackrest version)" = "pgBackRest 2.60.1" \
+    && test "$(postgres --version)" = "postgres (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)"
 
 LABEL app=eurtisan-postgres \
       org.opencontainers.image.title="Eurtisan PostgreSQL with pgBackRest" \
-      org.opencontainers.image.version="16-pgbackrest-2.58.0" \
-      org.opencontainers.image.base.name="postgres:16-alpine" \
-      io.eurtisan.pgbackrest.version="2.58.0"
+      org.opencontainers.image.version="19-pgbackrest-2.60.1" \
+      org.opencontainers.image.base.name="postgres:19" \
+      io.eurtisan.pgbackrest.version="2.60.1"

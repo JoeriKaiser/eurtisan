@@ -164,7 +164,7 @@ async function checkEmailOutboxBacklog(): Promise<number> {
  * Disk-space check for the health endpoint.
  *
  * `HEALTH_DISK_PATH` can be set to the mount point that actually stores
- * application data (e.g. `/var/lib/postgresql/data` for the database volume or
+ * application data (e.g. `/var/lib/postgresql` for the database volume or
  * `/` for the app container root). The previous default of `/tmp` reported the
  * wrong filesystem and could mask disk-pressure issues.
  *

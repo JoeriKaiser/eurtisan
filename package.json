@@ -125,7 +125,7 @@
     "source-map-js": "^1.2.2"
   },
   "engines": {
-    "bun": "1.4.3"
+    "bun": "1.4.5"
   },
   "browserslist": [
     "> 0.5%",

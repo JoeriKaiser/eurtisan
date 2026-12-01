@@ -87,7 +87,7 @@ if grep -qE '^  (inventory-cleanup|meilisearch-sync|email-outbox-worker|financia
 fi
 
 # Enforce pinned image digest parity between production and staging.
-for image_prefix in "postgres:16-alpine" "getmeili/meilisearch:v1.55.0" "darthsim/imgproxy:v3"; do
+for image_prefix in "postgres:19" "getmeili/meilisearch:v1.59.0" "darthsim/imgproxy:v4.0.25"; do
   prod_digest="$(extract_digest docker-compose.prod.yml "$image_prefix")"
   staging_digest="$(extract_digest docker-compose.staging.yml "$image_prefix")"
   if [ -z "$prod_digest" ] || [ "$prod_digest" != "$staging_digest" ]; then

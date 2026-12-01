@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-POSTGRES_IMAGE="postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+POSTGRES_IMAGE="postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e"
 CONTAINER="eurtisan-fresh-migrations-$$"
 DATABASE="eurtisan_migration_check"
 USER_NAME="migration_check"
