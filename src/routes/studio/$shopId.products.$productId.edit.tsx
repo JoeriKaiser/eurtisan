@@ -1,9 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import {
-  CreatorProductEditError,
-  CreatorProductEditLoading,
-  CreatorProductEditPage,
-} from '#/components/CreatorProductEditPage'
+import { CreatorProductEditPage } from '#/components/CreatorProductEditPage'
+import { CreatorProductEditError } from '#/components/product/CreatorProductEditError'
+import { CreatorProductEditLoading } from '#/components/product/CreatorProductEditLoading'
 import { listCategories } from '#/lib/categories'
 import { getCreatorShops } from '#/lib/creator-dashboard'
 import { getCreatorProductDetail } from '#/lib/creator-products'

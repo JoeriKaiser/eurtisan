@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import z from 'zod'
 import { unsubscribeByToken } from '#/lib/unsubscribe'
-import { UnsubscribePage, UnsubscribePending } from '#/route-components/unsubscribe'
+import { UnsubscribePage } from '#/route-components/unsubscribe'
+import { UnsubscribePending } from '#/route-components/unsubscribe.pending'
 
 const unsubscribeSearchSchema = z.object({
   token: z.string().optional().catch(''),

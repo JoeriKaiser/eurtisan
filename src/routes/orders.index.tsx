@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import z from 'zod'
-import { OrdersError, OrdersLoading } from '#/components/OrdersPage'
+import { OrdersError } from '#/components/OrdersError'
+import { OrdersLoading } from '#/components/OrdersLoading'
 import { OrdersRouteComponent } from '#/route-components/orders'
 import { listBuyerOrders } from '#/lib/orders'
 import { m } from '#/paraglide/messages'

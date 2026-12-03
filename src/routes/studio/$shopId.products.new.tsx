@@ -1,9 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import {
-  CreatorProductNewError,
-  CreatorProductNewLoading,
-  CreatorProductNewPage,
-} from '#/components/CreatorProductNewPage'
+import { CreatorProductNewPage } from '#/components/CreatorProductNewPage'
+import { CreatorProductNewError } from '#/components/product/CreatorProductNewError'
+import { CreatorProductNewLoading } from '#/components/product/CreatorProductNewLoading'
 import { listCategories } from '#/lib/categories'
 import { getCreatorShops } from '#/lib/creator-dashboard'
 import { m } from '#/paraglide/messages'

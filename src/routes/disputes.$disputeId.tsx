@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { NotFoundPage } from '#/components/NotFoundPage'
-import { DisputeThreadError, DisputeThreadLoading } from '#/components/DisputeThreadPage'
+import { DisputeThreadError } from '#/components/DisputeThreadError'
+import { DisputeThreadLoading } from '#/components/DisputeThreadLoading'
 import { DisputeRouteComponent } from '#/route-components/disputes.$disputeId'
 import { getDisputeDetail } from '#/lib/disputes'
 import { guardAuth } from '#/lib/route-guards'
