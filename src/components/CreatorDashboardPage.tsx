@@ -1,5 +1,14 @@
 import { Link } from '@tanstack/react-router'
-import { AlertTriangle, Package, Settings, ShoppingBag, Store, TrendingUp } from 'lucide-react'
+import {
+  AlertTriangle,
+  CheckCircle2,
+  CircleDashed,
+  Package,
+  Settings,
+  ShoppingBag,
+  Store,
+  TrendingUp,
+} from 'lucide-react'
 import type { CreatorActivity, CreatorDashboardStats, CreatorShop } from '#/lib/creator-dashboard'
 import { formatPriceEUR } from '#/lib/pricing'
 import { m } from '#/paraglide/messages'
@@ -83,24 +92,47 @@ export function CreatorDashboardPage({ stats, activity, shops }: CreatorDashboar
                 </Link>
               </div>
               <ul className='mt-4 grid gap-2 text-sm text-text-secondary sm:grid-cols-3'>
-                <li className='flex items-center gap-2'>
-                  <span
-                    className={`size-2 rounded-full ${firstShop.bannerImage ? 'bg-success' : 'bg-warning'}`}
-                  />
-                  {m.creator_readiness_banner()}
-                </li>
-                <li className='flex items-center gap-2'>
-                  <span
-                    className={`size-2 rounded-full ${(firstShop.socialCount ?? 0) > 0 ? 'bg-success' : 'bg-warning'}`}
-                  />
-                  {m.creator_readiness_socials()}
-                </li>
-                <li className='flex items-center gap-2'>
-                  <span
-                    className={`size-2 rounded-full ${firstShop.announcement ? 'bg-success' : 'bg-warning'}`}
-                  />
-                  {m.creator_readiness_announcement()}
-                </li>
+                {[
+                  {
+                    key: 'banner',
+                    done: Boolean(firstShop.bannerImage),
+                    label: m.creator_readiness_banner(),
+                  },
+                  {
+                    key: 'socials',
+                    done: (firstShop.socialCount ?? 0) > 0,
+                    label: m.creator_readiness_socials(),
+                  },
+                  {
+                    key: 'announcement',
+                    done: Boolean(firstShop.announcement),
+                    label: m.creator_readiness_announcement(),
+                  },
+                ].map((item) => (
+                  <li key={item.key} className='flex items-center gap-2'>
+                    {item.done ? (
+                      <CheckCircle2
+                        size={16}
+                        className='shrink-0 text-success'
+                        aria-hidden='true'
+                      />
+                    ) : (
+                      <CircleDashed
+                        size={16}
+                        className='shrink-0 text-warning'
+                        aria-hidden='true'
+                      />
+                    )}
+                    <span className='sr-only'>
+                      {item.done
+                        ? `${m.orderStatus_completed()}: `
+                        : `${m.creator_payouts_status_pending()}: `}
+                    </span>
+                    <span className={item.done ? 'line-through text-text-muted' : undefined}>
+                      {item.label}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </section>
           )}

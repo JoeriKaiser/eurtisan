@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Banknote, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { PayoutStatusBadge } from './HistoryTab'
 import { formatPriceEUR } from '#/lib/pricing'
@@ -132,9 +133,7 @@ export function PendingTab({
                         </span>
                       )}
                       {payout.isSuspended && (
-                        <span className='inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300'>
-                          {m.admin_payouts_on_hold_suspended()}
-                        </span>
+                        <Badge variant='warning'>{m.admin_payouts_on_hold_suspended()}</Badge>
                       )}
                     </div>
                   </td>
