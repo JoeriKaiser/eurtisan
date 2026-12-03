@@ -3,29 +3,18 @@ import { ArrowLeft, Package, Truck } from 'lucide-react'
 import { Badge } from '#/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import type { AdminOrderDetail } from '#/lib/admin-orders'
-import { statusBadgeVariant } from '#/lib/orders-ui'
+import { getOrderStatusLabel, statusBadgeVariant } from '#/lib/orders-ui'
 import { formatPriceEUR } from '#/lib/pricing'
 import { m } from '#/paraglide/messages'
 import { formatDateMediumTime } from '#/lib/format-date'
 import { getCarrierTrackingUrl } from '#/lib/shipping'
+import { isValidHttpUrl } from '#/lib/xss'
 
 /* -------------------------------------------------------------------------- */
 /*                                   Helpers                                  */
 /* -------------------------------------------------------------------------- */
 function formatDate(date: Date | string): string {
   return formatDateMediumTime(new Date(date))
-}
-function statusLabel(status: string): string {
-  return status.replace(/_/g, ' ')
-}
-function isValidUrl(url: string | null): url is string {
-  if (!url) return false
-  try {
-    new URL(url)
-    return true
-  } catch {
-    return false
-  }
 }
 /* -------------------------------------------------------------------------- */
 /*                               Main Component                               */
@@ -53,7 +42,9 @@ export function AdminOrderDetailPage() {
           </h1>
           <p className='mt-1 font-mono text-sm text-text-secondary'>{order.orderNumber}</p>
         </div>
-        <Badge variant={statusBadgeVariant(order.status)}>{statusLabel(order.status)}</Badge>
+        <Badge variant={statusBadgeVariant(order.status)}>
+          {getOrderStatusLabel(order.status)}
+        </Badge>
       </div>
       {/* Cancellation banner */}
       {isCancelled && (
@@ -124,7 +115,7 @@ export function AdminOrderDetailPage() {
           <div>
             <p className='text-xs text-text-secondary'>{m.admin_orders_col_status()}</p>
             <Badge variant={statusBadgeVariant(order.status)} className='mt-1'>
-              {statusLabel(order.status)}
+              {getOrderStatusLabel(order.status)}
             </Badge>
           </div>
         </CardContent>
@@ -185,7 +176,9 @@ export function AdminOrderDetailPage() {
                   <CardTitle className='text-base font-semibold'>{shop.shopName}</CardTitle>
                   <p className='mt-0.5 font-mono text-xs text-text-muted'>{shop.shopOrderId}</p>
                 </div>
-                <Badge variant={statusBadgeVariant(shop.status)}>{statusLabel(shop.status)}</Badge>
+                <Badge variant={statusBadgeVariant(shop.status)}>
+                  {getOrderStatusLabel(shop.status)}
+                </Badge>
               </div>
             </CardHeader>
             <CardContent className='space-y-4'>
@@ -237,7 +230,7 @@ export function AdminOrderDetailPage() {
                     <span className='inline-flex items-center gap-1'>
                       <Package size={14} aria-hidden='true' />
                       {m.order_detail_tracking()}:{' '}
-                      {isValidUrl(shop.trackingUrl) ? (
+                      {isValidHttpUrl(shop.trackingUrl) ? (
                         <a
                           href={shop.trackingUrl}
                           target='_blank'

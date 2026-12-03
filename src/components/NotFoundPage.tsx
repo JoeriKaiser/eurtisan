@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Search, Store, Tags } from 'lucide-react'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import { m } from '#/paraglide/messages'
+import { localizeHref } from '#/paraglide/runtime'
 
 export interface NotFoundPageProps {
   title?: string
@@ -17,8 +18,10 @@ export interface NotFoundPageProps {
   routeId?: string
 }
 
-const secondaryCtaClass =
-  'inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-border-default bg-surface-default px-4 text-sm font-semibold text-text-primary shadow-sm transition-all duration-fast ease-out hover:bg-bg-inset hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 active:scale-[0.98] active:duration-75 w-full sm:w-auto'
+const secondaryCtaClass = buttonVariants({
+  variant: 'secondary',
+  className: 'w-full no-underline sm:w-auto',
+})
 
 export function NotFoundPage({ title, description, showBack = true }: NotFoundPageProps) {
   const displayTitle = title ?? m.error_not_found()
@@ -30,7 +33,7 @@ export function NotFoundPage({ title, description, showBack = true }: NotFoundPa
       return
     }
     if (typeof window !== 'undefined') {
-      window.location.href = '/'
+      window.location.href = localizeHref('/')
     }
   }
 

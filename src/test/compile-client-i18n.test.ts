@@ -81,4 +81,16 @@ describe('compileClientI18nCatalogs caching', () => {
     expect(updated.keyToIndex).toEqual({ greeting: 0, email_welcome: 1 })
     expect(readFileSync(join(root, 'public/i18n/en.js'), 'utf8')).toContain('Hi there')
   })
+
+  it('prefers fresh public/i18n/ssr over stale dist catalogs and guards catalog length', () => {
+    const root = createTempI18nProject()
+    compileClientI18nCatalogs(root)
+
+    const ssrModule = readFileSync(join(root, 'src/paraglide/messages/_index.js'), 'utf8')
+    const publicIndex = ssrModule.indexOf("'public/i18n/ssr'")
+    const distIndex = ssrModule.indexOf("'dist/client/i18n/ssr'")
+    expect(publicIndex).toBeGreaterThan(-1)
+    expect(distIndex).toBeGreaterThan(publicIndex)
+    expect(ssrModule).toContain('loaded.length !== EN_CATALOG.length')
+  })
 })

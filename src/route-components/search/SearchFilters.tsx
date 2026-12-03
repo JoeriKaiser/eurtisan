@@ -63,7 +63,7 @@ export function SearchFilters({
   return (
     <aside>
       <details className='group rounded-xl border border-border-default bg-surface-default'>
-        <summary className='flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-inset focus-visible:outline-none [&::-webkit-details-marker]:hidden'>
+        <summary className='flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden'>
           <span className='flex items-center gap-2'>
             <SlidersHorizontal size={16} aria-hidden='true' />
             {m.search_filters_title()}

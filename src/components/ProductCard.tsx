@@ -16,14 +16,17 @@ export interface ProductCardProps {
   imageUrl?: string | null
   /** Morph this card's image into the product page image on navigation. */
   sharedImageTransition?: boolean
+  headingLevel?: 'h2' | 'h3'
 }
 
 export default function ProductCard({
   product,
   imageUrl,
   sharedImageTransition = true,
+  headingLevel = 'h3',
 }: ProductCardProps) {
   const isOutOfStock = product.stockCount <= 0
+  const Heading = headingLevel
 
   return (
     <Link
@@ -69,9 +72,9 @@ export default function ProductCard({
 
       {/* Content */}
       <div className='flex flex-1 flex-col p-4'>
-        <h3 className='mb-1 text-base font-semibold text-text-primary line-clamp-1'>
+        <Heading className='mb-1 text-base font-semibold text-text-primary line-clamp-1'>
           {product.name}
-        </h3>
+        </Heading>
 
         {product.description && (
           <p className='mb-3 text-sm text-text-secondary line-clamp-2'>{product.description}</p>

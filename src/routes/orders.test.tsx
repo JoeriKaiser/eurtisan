@@ -37,6 +37,8 @@ vi.mock('#/paraglide/messages', () => ({
     orders_error: () => 'Failed to load orders. Please try again.',
     orders_order_id: () => 'Order',
     orders_order_number: () => 'Order number',
+    order_number_copy: () => 'Copy order number',
+    order_number_copied: () => 'Order number copied',
     orders_shop_count: ({ count }: { count: number }) =>
       `${count} ${count === 1 ? 'shop' : 'shops'}`,
     pagination_page_of: ({ page, totalPages }: { page: string; totalPages: string }) =>
@@ -255,6 +257,31 @@ describe('Orders list page', () => {
     expect(screen.getByText('€25.00')).toBeDefined()
   })
 
+  it('renders localized status labels for multi-shop order badges', () => {
+    const orders = [
+      makeOrderListItem({
+        shopCount: 2,
+        shopSummary: [
+          { shopId: 's1', shopName: 'Clay Studio', status: 'pending_payment' },
+          { shopId: 's2', shopName: 'Loom House', status: 'manual_review' },
+        ],
+      }),
+    ]
+    render(
+      <OrdersPage
+        orders={orders}
+        total={1}
+        page={1}
+        totalPages={1}
+        onPageChange={() => {}}
+        isNavigating={false}
+      />,
+    )
+    expect(screen.getByText('Clay Studio: Pending payment')).toBeDefined()
+    expect(screen.getByText('Loom House: Manual review')).toBeDefined()
+    expect(screen.queryByText(/pending_payment/)).toBeNull()
+  })
+
   it('renders empty state', () => {
     render(
       <OrdersPage
@@ -290,8 +317,8 @@ describe('Orders list page', () => {
         isNavigating={false}
       />,
     )
-    expect(screen.getByText('Shop A: paid')).toBeDefined()
-    expect(screen.getByText('Shop B: shipped')).toBeDefined()
+    expect(screen.getByText('Shop A: Paid')).toBeDefined()
+    expect(screen.getByText('Shop B: Shipped')).toBeDefined()
   })
 
   it('pluralizes the shop count label', () => {
@@ -1194,5 +1221,24 @@ describe('Order detail page', () => {
 
     render(<BuyerOrderDetailPage order={order} />)
     expect(screen.queryByRole('button', { name: 'Add to cart: Ceramic Mug' })).toBeNull()
+  })
+
+  it('copies the order number and announces confirmation via a status region', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+
+    const order = makeOrderDetail({ orderNumber: 'EUR-2026-COPY1' })
+    render(<BuyerOrderDetailPage order={order} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy order number' }))
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith('EUR-2026-COPY1')
+      expect(screen.getByRole('button', { name: 'Order number copied' })).toBeDefined()
+    })
+    expect(screen.getByRole('status').textContent).toBe('Order number copied')
   })
 })

@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import z from 'zod'
-import { VerifyEmail, VerifyEmailPending } from '#/route-components/verify-email'
+import { VerifyEmail } from '#/route-components/verify-email'
+import { VerifyEmailPending } from '#/route-components/verify-email.pending'
 import { guardOptionalAuth } from '#/lib/route-guards'
 import { verifyEmailToken } from '#/lib/auth/verify-email'
 import { createUtilityMeta } from '#/lib/seo'

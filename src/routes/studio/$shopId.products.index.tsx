@@ -1,10 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import z from 'zod'
-import {
-  CreatorProductsError,
-  CreatorProductsLoading,
-  CreatorProductsPage,
-} from '#/components/CreatorProductsPage'
+import { CreatorProductsError } from '#/components/CreatorProductsError'
+import { CreatorProductsLoading } from '#/components/CreatorProductsLoading'
+import { CreatorProductsPage } from '#/components/CreatorProductsPage'
 import { getCreatorShops } from '#/lib/creator-dashboard'
 import { listCreatorProducts } from '#/lib/creator-products'
 import { m } from '#/paraglide/messages'

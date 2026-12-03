@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
-import { Button } from '#/components/ui/button'
+import { buttonVariants } from '#/components/ui/button'
 import { m } from '#/paraglide/messages'
 
 export function BuyerOrderDetailError({ error }: ErrorComponentProps) {
@@ -11,8 +11,11 @@ export function BuyerOrderDetailError({ error }: ErrorComponentProps) {
         <p className='mt-2 text-sm text-text-muted'>
           {error instanceof Error ? error.message : String(error)}
         </p>
-        <Link to='/orders' className='mt-4 inline-block no-underline'>
-          <Button variant='secondary'>{m.orders_back_to_list()}</Button>
+        <Link
+          to='/orders'
+          className={buttonVariants({ variant: 'secondary', className: 'mt-4 no-underline' })}
+        >
+          {m.orders_back_to_list()}
         </Link>
       </div>
     </main>

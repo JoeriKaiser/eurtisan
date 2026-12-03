@@ -11,6 +11,7 @@ import {
   type OptionalInAppNotificationType,
 } from '#/lib/notifications/preferences'
 import { m } from '#/paraglide/messages'
+import { localizeHref } from '#/paraglide/runtime'
 
 export function AccountSettings() {
   const {
@@ -72,7 +73,7 @@ export function AccountSettings() {
     setDeleteError(null)
     try {
       await deleteMyAccount({ data: { confirmEmail } })
-      window.location.href = '/?accountDeleted=1'
+      window.location.href = localizeHref('/?accountDeleted=1')
     } catch (err) {
       setDeleteStatus('error')
       const message = err instanceof Error ? err.message : ''

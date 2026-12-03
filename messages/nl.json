@@ -2630,5 +2630,7 @@
   "order_pending_initiation_failed_title": "Betaling kon niet worden gestart",
   "order_pending_initiation_failed_held": "Je artikelen zijn gereserveerd voor {duration}. Probeer de betaling opnieuw te verzenden.",
   "order_pending_initiation_failed_expired": "Je voorraadreservering is verlopen. Stel je winkelwagen opnieuw samen om verder te gaan.",
-  "order_pending_items_held": "Artikelen gereserveerd voor {duration}"
+  "order_pending_items_held": "Artikelen gereserveerd voor {duration}",
+  "order_number_copy": "Bestelnummer kopiëren",
+  "order_number_copied": "Bestelnummer gekopieerd"
 }

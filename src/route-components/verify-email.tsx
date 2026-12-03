@@ -1,6 +1,6 @@
 import { Link, useLoaderData, useSearch } from '@tanstack/react-router'
 import { useState } from 'react'
-import { AlertTriangle, CheckCircle, Mail, Loader2 } from 'lucide-react'
+import { AlertTriangle, CheckCircle, Mail } from 'lucide-react'
 import { Button } from '#/components/ui/button'
 import { authClient } from '#/lib/auth-client'
 import { isLocalRedirect } from '#/lib/auth-utils'
@@ -8,16 +8,7 @@ import { m } from '#/paraglide/messages'
 import { AuthShell } from '#/components/auth/AuthShell'
 import { useCountdown } from '#/hooks/useCountdown'
 
-export function VerifyEmailPending() {
-  return (
-    <AuthShell title={m.verify_email_title()}>
-      <div className='flex flex-col items-center justify-center gap-4 py-6' aria-live='polite'>
-        <Loader2 className='size-6 animate-spin text-accent-primary' aria-hidden='true' />
-        <p className='text-sm text-text-secondary'>{m.verify_email_pending()}</p>
-      </div>
-    </AuthShell>
-  )
-}
+export { VerifyEmailPending } from './verify-email.pending'
 
 export function VerifyEmail() {
   const { email, redirect } = useSearch({ from: '/verify-email' })

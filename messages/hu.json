@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "A fizetést nem sikerült elindítani",
   "order_pending_initiation_failed_held": "A termékeit még {duration} időtartamra fenntartjuk. Kérjük, próbálja újra elküldeni a fizetést.",
   "order_pending_initiation_failed_expired": "A készletfoglalása lejárt. A folytatáshoz állítsa össze újra a kosarát.",
-  "order_pending_items_held": "Termékek fenntartva: {duration}"
+  "order_pending_items_held": "Termékek fenntartva: {duration}",
+  "order_number_copy": "Rendelésszám másolása",
+  "order_number_copied": "Rendelésszám másolva"
 }

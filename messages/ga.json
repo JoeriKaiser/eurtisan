@@ -2650,5 +2650,7 @@
   "order_pending_initiation_failed_title": "Níorbh fhéidir an íocaíocht a thosú",
   "order_pending_initiation_failed_held": "Coimeádtar do chuid earraí ar feadh {duration}. Bain triail as an íocaíocht a chur ar aghaidh arís.",
   "order_pending_initiation_failed_expired": "Tá do chur in áirithe stoic imithe in éag. Athchóirigh do chiseán chun leanúint ar aghaidh.",
-  "order_pending_items_held": "Earraí coimeádta ar feadh {duration}"
+  "order_pending_items_held": "Earraí coimeádta ar feadh {duration}",
+  "order_number_copy": "Cóipeáil uimhir an ordaithe",
+  "order_number_copied": "Uimhir an ordaithe cóipeáilte"
 }

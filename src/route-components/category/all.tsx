@@ -28,7 +28,7 @@ export function CategoriesAllPage() {
         ) : (
           <ul className='grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3'>
             {categories.map((category) => (
-              <li key={category.id}>
+              <li key={category.id} className='min-w-0'>
                 <CategoryCard
                   id={category.id}
                   name={category.name}

@@ -4,7 +4,7 @@ A European-centered online marketplace for creatives, artisans, and makers.
 
 **Status:** Pre-launch: application remediation and the signed staging deployment channel are operational; release qualification and production approval remain in progress.
 
-**Contributions:** Not currently accepted. issues are reviewed and welcome.
+**Contributions:** Not currently accepted. Issues are reviewed and welcome.
 
 ---
 
@@ -40,7 +40,7 @@ Eurtisan connects European makers with European buyers. It is built as a product
 | Testing | Vitest + Testing Library + Playwright (E2E) |
 | i18n | Paraglide JS (URL + cookie strategy) |
 | Telemetry / Observability | Grafana Stack (Loki, Tempo, Prometheus, Faro) |
-| Shipping / Fulfillment | Sendcloud API v2 (rates, labels, tracking, service points) |
+| Shipping / Fulfillment | Sendcloud API v3 (shipping options, shipment announcement, tracking, service points) |
 | Infrastructure | Docker Compose, Ansible, Caddy |
 
 ---
@@ -187,8 +187,7 @@ make db-seed       # Seed local dev data (destructive, random)
 
 For staging environments, seed the database with the idempotent, curated staging seed:
 ```bash
-# Open a shell in the app container and run
-bun run db:staging-seed
+make db-staging-seed
 ```
 
 ### Auth secret

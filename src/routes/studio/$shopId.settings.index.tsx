@@ -1,9 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import {
-  CreatorShopSettingsError,
-  CreatorShopSettingsLoading,
-  CreatorShopSettingsPage,
-} from '#/components/CreatorShopSettingsPage'
+import { CreatorShopSettingsPage } from '#/components/CreatorShopSettingsPage'
+import { CreatorShopSettingsError } from '#/components/shop/CreatorShopSettingsError'
+import { CreatorShopSettingsLoading } from '#/components/shop/CreatorShopSettingsLoading'
 import { getCreatorShop, getCreatorShops } from '#/lib/creator-dashboard'
 import { m } from '#/paraglide/messages'
 

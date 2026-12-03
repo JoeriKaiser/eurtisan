@@ -10,7 +10,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { useState } from 'react'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import { useCountdown, useReservationCountdown } from '#/hooks/useCountdown'
 import { rebuildCartFromOrder } from '#/lib/checkout'
 import { getImageUrl } from '#/lib/image-url'
@@ -347,18 +347,26 @@ export default function OrderSuccessPage({ order, onRetryPayment }: OrderSuccess
                   >
                     {m.order_failed_rebuild_cart()}
                   </Button>
-                  <Link to='/orders/$platformOrderId' params={{ platformOrderId: order.id }}>
-                    <Button variant='secondary' size='lg'>
-                      {m.order_failed_view_order()}
-                    </Button>
+                  <Link
+                    to='/orders/$platformOrderId'
+                    params={{ platformOrderId: order.id }}
+                    className={buttonVariants({
+                      variant: 'secondary',
+                      size: 'lg',
+                      className: 'no-underline',
+                    })}
+                  >
+                    {m.order_failed_view_order()}
                   </Link>
                   <a
                     href={`mailto:${SUPPORT_EMAIL}?subject=Payment issue for order ${order.orderNumber}`}
-                    className='no-underline'
+                    className={buttonVariants({
+                      variant: 'secondary',
+                      size: 'lg',
+                      className: 'no-underline',
+                    })}
                   >
-                    <Button variant='secondary' size='lg'>
-                      {m.order_failed_contact_support()}
-                    </Button>
+                    {m.order_failed_contact_support()}
                   </a>
                 </>
               )}
@@ -367,9 +375,9 @@ export default function OrderSuccessPage({ order, onRetryPayment }: OrderSuccess
                 <Link
                   to='/orders/$platformOrderId'
                   params={{ platformOrderId: order.id }}
-                  className='no-underline'
+                  className={buttonVariants({ size: 'lg', className: 'no-underline' })}
                 >
-                  <Button size='lg'>{m.order_success_view_order()}</Button>
+                  {m.order_success_view_order()}
                 </Link>
               )}
               {isPaid &&
@@ -380,18 +388,25 @@ export default function OrderSuccessPage({ order, onRetryPayment }: OrderSuccess
                       key={shop.shopOrderId}
                       to='/invoices/$invoiceId'
                       params={{ invoiceId: shop.invoiceNumber ?? '' }}
-                      className='no-underline'
+                      className={buttonVariants({
+                        size: 'lg',
+                        variant: 'secondary',
+                        className: 'no-underline',
+                      })}
                     >
-                      <Button size='lg' variant='secondary'>
-                        <Download size={16} aria-hidden='true' />
-                        {m.order_success_invoice({ shop: shop.shopName })}
-                      </Button>
+                      <Download size={16} aria-hidden='true' />
+                      {m.order_success_invoice({ shop: shop.shopName })}
                     </Link>
                   ))}
-              <Link to='/category/all' className='no-underline'>
-                <Button size='lg' variant='secondary'>
-                  {m.order_success_continue_shopping()}
-                </Button>
+              <Link
+                to='/category/all'
+                className={buttonVariants({
+                  size: 'lg',
+                  variant: 'secondary',
+                  className: 'no-underline',
+                })}
+              >
+                {m.order_success_continue_shopping()}
               </Link>
             </div>
 

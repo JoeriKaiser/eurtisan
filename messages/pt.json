@@ -2636,5 +2636,7 @@
   "order_pending_initiation_failed_title": "Não foi possível iniciar o pagamento",
   "order_pending_initiation_failed_held": "Os seus artigos estão reservados por {duration}. Tente submeter o pagamento novamente.",
   "order_pending_initiation_failed_expired": "A sua reserva de stock expirou. Volte a montar o carrinho para continuar.",
-  "order_pending_items_held": "Artigos reservados por {duration}"
+  "order_pending_items_held": "Artigos reservados por {duration}",
+  "order_number_copy": "Copiar número do pedido",
+  "order_number_copied": "Número do pedido copiado"
 }

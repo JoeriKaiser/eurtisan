@@ -118,13 +118,13 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
 
       <Menu.Root open={isOpen} onOpenChange={handleOpenChange} modal={false}>
         <Menu.Trigger
-          className='nav-link inline-flex cursor-pointer items-center gap-0.5 bg-transparent outline-none group border-none py-1'
+          className='nav-link inline-flex cursor-pointer items-center gap-0.5 rounded-md bg-transparent py-1 outline-none group border-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2'
           aria-haspopup='menu'
         >
           {m.nav_categories()}
           <ChevronDown
             size={14}
-            className='transition-transform duration-fast ease-out group-data-[state=open]:rotate-180'
+            className='transition-transform duration-fast ease-out group-data-[popup-open]:rotate-180'
             aria-hidden='true'
           />
         </Menu.Trigger>
@@ -139,7 +139,7 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
               )}
             >
               {/* Left Pane: Parent Categories List */}
-              <div className='w-[240px] border-r border-border-default/60 bg-surface-default p-2 flex flex-col gap-0.5 overflow-y-auto max-h-[480px] scrollbar-thin'>
+              <div className='w-[240px] border-r border-border-default/60 bg-surface-default p-2 flex flex-col gap-0.5 overflow-y-auto overscroll-contain max-h-[480px] scrollbar-thin'>
                 {categories.map((cat) => {
                   const IconComp = CATEGORY_ICONS[cat.slug] || Layers
                   const isActive = activeCategory?.id === cat.id
@@ -149,10 +149,11 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
                       key={cat.id}
                       className={cn(
                         'flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all duration-fast text-text-secondary outline-none',
-                        'hover:bg-bg-inset focus-visible:bg-bg-inset hover:text-text-primary focus-visible:text-text-primary',
+                        'hover:bg-bg-inset focus-visible:bg-bg-inset focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-secondary hover:text-text-primary focus-visible:text-text-primary',
                         isActive && 'bg-accent-primary-subtle text-accent-primary',
                       )}
                       onMouseEnter={() => handleParentHover(cat)}
+                      onFocus={() => handleParentHover(cat)}
                       onClick={() => handleNavigate(`/category/${cat.slug}`)}
                     >
                       <IconComp
@@ -166,11 +167,11 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
               </div>
 
               {/* Center Pane: Subcategories Grid */}
-              <div className='flex-1 bg-surface-default p-5 flex flex-col justify-between max-h-[480px] overflow-y-auto scrollbar-thin'>
+              <div className='flex-1 bg-surface-default p-5 flex flex-col justify-between max-h-[480px] overflow-y-auto overscroll-contain scrollbar-thin'>
                 <div className='flex flex-col gap-4'>
-                  <h3 className='text-xs font-semibold uppercase tracking-wider text-text-muted'>
+                  <p className='text-xs font-semibold uppercase tracking-wider text-text-muted'>
                     {activeCategory?.name}
-                  </h3>
+                  </p>
                   {activeCategory?.children && activeCategory.children.length > 0 ? (
                     <div className='grid grid-cols-2 gap-x-6 gap-y-2'>
                       {activeCategory.children.map((sub) => (
@@ -181,7 +182,7 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
                           onClick={() => setIsOpen(false)}
                           className={cn(
                             'block py-1.5 px-2 -mx-2 rounded-md text-sm font-medium text-text-secondary transition-colors duration-fast no-underline',
-                            'hover:text-accent-primary hover:bg-bg-inset/40',
+                            'hover:text-accent-primary hover:bg-bg-inset/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary',
                           )}
                         >
                           {sub.name}
@@ -189,9 +190,7 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
                       ))}
                     </div>
                   ) : (
-                    <p className='text-sm text-text-muted italic py-2'>
-                      No subcategories available in this category.
-                    </p>
+                    <p className='text-sm text-text-muted py-2'>{m.megamenu_default_desc()}</p>
                   )}
                 </div>
 
@@ -200,10 +199,10 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
                     <button
                       type='button'
                       onClick={() => handleNavigate(`/category/${activeCategory.slug}`)}
-                      className='inline-flex items-center gap-1.5 text-xs font-bold text-accent-primary hover:text-accent-primary-hover uppercase tracking-wider transition-colors outline-none cursor-pointer border-none bg-transparent'
+                      className='inline-flex items-center gap-1.5 rounded-md text-xs font-bold text-accent-primary hover:text-accent-primary-hover uppercase tracking-wider transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 cursor-pointer border-none bg-transparent'
                     >
                       {m.megamenu_spotlight_explore()} {activeCategory.name}
-                      <ArrowRight size={14} />
+                      <ArrowRight size={14} aria-hidden='true' />
                     </button>
                   </div>
                 )}
@@ -212,9 +211,9 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
               {/* Right Pane: Spotlight Panel */}
               {spotlight && (
                 <div className='w-[280px] bg-bg-inset/20 p-5 flex flex-col gap-4 max-h-[480px] border-l border-border-default/40'>
-                  <h4 className='text-xs font-semibold uppercase tracking-wider text-text-muted'>
+                  <p className='text-xs font-semibold uppercase tracking-wider text-text-muted'>
                     {m.megamenu_spotlight_title()}
-                  </h4>
+                  </p>
                   <div className='flex flex-col gap-3 group/spot border border-border-default/40 rounded-xl overflow-hidden bg-surface-default shadow-sm transition-transform duration-fast hover:scale-[1.01]'>
                     <div className='h-28 overflow-hidden relative'>
                       <img
@@ -224,9 +223,7 @@ export default function CategoriesMegamenu({ categories }: CategoriesMegamenuPro
                       />
                     </div>
                     <div className='p-3 pt-1 flex flex-col gap-1.5'>
-                      <h5 className='text-sm font-semibold text-text-primary'>
-                        {spotlight.title()}
-                      </h5>
+                      <p className='text-sm font-semibold text-text-primary'>{spotlight.title()}</p>
                       <p className='text-xs text-text-secondary leading-relaxed'>
                         {spotlight.description()}
                       </p>

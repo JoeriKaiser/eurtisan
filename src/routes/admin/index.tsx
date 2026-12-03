@@ -6,11 +6,9 @@ import {
   getRecentOrders,
   getRecentSignups,
 } from '#/lib/admin-dashboard'
-import {
-  AdminDashboard,
-  AdminDashboardError,
-  AdminDashboardPending,
-} from '#/route-components/admin/index'
+import { AdminDashboard } from '#/route-components/admin/index'
+import { AdminDashboardError } from '#/route-components/admin/index.error'
+import { AdminDashboardPending } from '#/route-components/admin/index.pending'
 
 export const Route = createFileRoute('/admin/')({
   loader: async () => {

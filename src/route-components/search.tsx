@@ -350,7 +350,7 @@ function SearchPageContent() {
             <DiscoveryWall products={products.products} />
           ) : (
             <div className='space-y-6'>
-              <ProductGrid products={products.products} />
+              <ProductGrid products={products.products} headingLevel='h2' />
               <SearchPagination page={page} totalPages={products.totalPages} />
             </div>
           )}

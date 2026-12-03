@@ -1,7 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { buildRobotsTxt } from './robots-txt.server'
 
-const disallowedPaths = ['/cart', '/checkout', '/creator', '/studio', '/admin', '/api', '/orders']
+const disallowedPaths = [
+  '/account',
+  '/admin',
+  '/api',
+  '/cart',
+  '/checkout',
+  '/creator',
+  '/disputes',
+  '/guest-order-access',
+  '/invoices',
+  '/notifications',
+  '/orders',
+  '/returns',
+  '/sell/onboarding',
+  '/sell/status',
+  '/studio',
+]
 
 describe('buildRobotsTxt', () => {
   it('starts with User-agent: *', () => {

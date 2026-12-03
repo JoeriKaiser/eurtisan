@@ -107,7 +107,7 @@ export function ResetPassword() {
               <button
                 type='button'
                 onClick={() => setVisibility((prev) => ({ ...prev, password: !prev.password }))}
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary focus:outline-none'
+                className='absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary'
                 aria-label={
                   visibility.password ? m.button_hide_password() : m.button_show_password()
                 }
@@ -138,7 +138,7 @@ export function ResetPassword() {
                 onClick={() =>
                   setVisibility((prev) => ({ ...prev, confirmPassword: !prev.confirmPassword }))
                 }
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary focus:outline-none'
+                className='absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary'
                 aria-label={
                   visibility.confirmPassword ? m.button_hide_password() : m.button_show_password()
                 }

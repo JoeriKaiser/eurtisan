@@ -83,7 +83,7 @@ export default function Header() {
         <button
           type='button'
           onClick={() => setIsMobileNavOpen(true)}
-          className='inline-flex shrink-0 items-center justify-center rounded-lg p-1.5 text-text-secondary outline-none transition-colors hover:bg-bg-inset hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 md:hidden'
+          className='inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-text-secondary outline-none transition-colors hover:bg-bg-inset hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 md:hidden'
           aria-label={m.mobile_nav_open()}
           aria-expanded={isMobileNavOpen}
           data-mobile-nav-hydrated='true'
@@ -158,7 +158,7 @@ export default function Header() {
               setSearchKey((k) => k + 1)
               setSearchOverlayOpen(true)
             }}
-            className='inline-flex items-center rounded-lg p-1.5 text-sm font-medium text-text-primary transition-colors duration-fast ease-out hover:bg-bg-inset md:hidden outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2 flex-shrink-0'
+            className='inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-sm font-medium text-text-primary transition-colors duration-fast ease-out hover:bg-bg-inset md:hidden outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2'
             aria-label={m.search_header_placeholder()}
           >
             <Search size={18} aria-hidden='true' />
@@ -168,17 +168,21 @@ export default function Header() {
             <div className='relative flex-shrink-0'>
               <Link
                 to='/notifications'
-                className='inline-flex items-center rounded-lg p-1.5 text-sm font-medium text-text-primary transition-colors duration-fast ease-out hover:bg-bg-inset outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2'
-                aria-label={m.notifications_badge_label()}
+                className='inline-flex size-11 items-center justify-center rounded-lg text-sm font-medium text-text-primary transition-colors duration-fast ease-out hover:bg-bg-inset outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2'
+                aria-label={
+                  unreadCount > 0
+                    ? `${m.notifications_badge_label()} (${m.notifications_badge_unread({ count: String(unreadCount) })})`
+                    : m.notifications_badge_label()
+                }
               >
                 <Bell size={18} aria-hidden='true' />
                 {unreadCount > 0 && (
-                  <output
-                    className='absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 text-[10px] font-bold text-text-on-primary'
-                    aria-label={m.notifications_badge_unread({ count: String(unreadCount) })}
+                  <span
+                    className='pointer-events-none absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 text-[10px] font-bold text-text-on-primary tabular-nums'
+                    aria-hidden='true'
                   >
                     {unreadCount > 99 ? '99+' : unreadCount}
-                  </output>
+                  </span>
                 )}
               </Link>
             </div>
@@ -186,18 +190,21 @@ export default function Header() {
           <div className='relative flex-shrink-0'>
             <Link
               to='/cart'
-              className='inline-flex items-center rounded-lg p-1.5 text-sm font-medium text-text-primary transition-colors duration-fast ease-out hover:bg-bg-inset outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2'
-              aria-label={m.cart_badge_label()}
+              className='inline-flex size-11 items-center justify-center rounded-lg text-sm font-medium text-text-primary transition-colors duration-fast ease-out hover:bg-bg-inset outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:ring-offset-2'
+              aria-label={
+                !cartLoading && distinctItems > 0
+                  ? `${m.cart_badge_label()} (${m.cart_badge_items({ count: String(distinctItems) })})`
+                  : m.cart_badge_label()
+              }
             >
               <ShoppingCart size={18} aria-hidden='true' />
-              <span className='sr-only'>{m.cart_badge_label()}</span>
               {!cartLoading && distinctItems > 0 && (
-                <output
-                  className='absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-primary px-1 text-[10px] font-bold text-text-on-primary'
-                  aria-label={m.cart_badge_items({ count: String(distinctItems) })}
+                <span
+                  className='pointer-events-none absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-primary px-1 text-[10px] font-bold text-text-on-primary tabular-nums'
+                  aria-hidden='true'
                 >
                   {distinctItems}
-                </output>
+                </span>
               )}
             </Link>
           </div>

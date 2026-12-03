@@ -94,15 +94,12 @@ The Creator workflow consists of two parts: a strict multi-step Onboarding Wizar
 graph LR
     classDef step fill:#faf8f5,stroke:#3d8b6e,stroke-width:1px;
 
-    Start[Sell Landing] --> S1["Step 1: Identity & Name"]:::step
-    S1 --> S2["Step 2: Brand Story"]:::step
-    S2 --> S3["Step 3: Upload Visuals"]:::step
-    S3 --> S4["Step 4: Origin & Currency"]:::step
-    S4 --> S5["Step 5: Setup Policies"]:::step
-    S5 --> S6["Step 6: Add Social Links"]:::step
-    S6 --> S7["Step 7: First Listing"]:::step
-    S7 --> S8["Step 8: Agree & Submit"]:::step
-    S8 --> Status["Approval Status Screen"]
+    Start["Seller Hub (/sell)"] --> S1["Stage 1: Shop profile"]:::step
+    S1 --> S2["Stage 2: Seller details"]:::step
+    S2 --> S3["Stage 3: First product"]:::step
+    S3 --> S4["Stage 4: Delivery & policies"]:::step
+    S4 --> S5["Stage 5: Review & submit"]:::step
+    S5 --> Status["Approval Status Screen"]
 ```
 
 ### Backoffice & Studio Flow
@@ -127,7 +124,7 @@ graph TD
 
 ### Available Actions Right Now (Creator)
 *   **Onboarding Wizard**:
-    *   **Submit Draft**: Progress step-by-step through location, identity (slug generation with collision checking), story details, visuals upload, policies config, socials, and adding an initial product.
+    *   **Submit Draft**: Progress through the five onboarding stages (shop profile, seller details, first product, delivery & policies, and review & submit) with draft persistence and admin review feedback.
     *   **Check Review Status**: Check whether their shop status is `draft`, `pending_review`, `approved`, `active`, `rejected`, or `suspended`.
 *   **Inventory & Products**:
     *   **List Products**: Create products under categorized fields, defining stock quantities and price in cents.

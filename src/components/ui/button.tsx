@@ -26,6 +26,20 @@ const sizes = {
   lg: 'h-12 px-6 text-base',
 }
 
+export interface ButtonVariantsOptions {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  size?: 'sm' | 'md' | 'lg'
+  className?: string
+}
+
+export function buttonVariants({
+  variant = 'primary',
+  size = 'md',
+  className,
+}: ButtonVariantsOptions = {}): string {
+  return cn(baseStyles, variants[variant], sizes[size], className)
+}
+
 export function Button({
   className,
   variant = 'primary',
@@ -41,7 +55,7 @@ export function Button({
     <button
       ref={ref}
       type={type}
-      className={cn(baseStyles, variants[variant], sizes[size], className)}
+      className={buttonVariants({ variant, size, className })}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
       {...props}

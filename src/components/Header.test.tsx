@@ -266,6 +266,7 @@ describe('Header', () => {
 
     renderWithProviders(<Header />)
     expect(screen.getByText('2')).toBeDefined()
+    expect(screen.getByRole('link', { name: 'Shopping cart (2 items in cart)' })).toBeDefined()
   })
 
   it('renders search trigger on homepage', () => {
@@ -357,6 +358,9 @@ describe('Header', () => {
 
     renderWithProviders(<Header />)
     expect(screen.getByText('5')).toBeDefined()
+    expect(
+      screen.getByRole('link', { name: 'Notifications (5 unread notifications)' }),
+    ).toBeDefined()
   })
 
   it('hides notification badge when count is zero', () => {

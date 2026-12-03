@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-router'
 import z from 'zod'
 import HomePage from '#/components/HomePage'
+import { buttonVariants } from '#/components/ui/button'
 import { listCategories } from '#/lib/categories'
 import { getFeaturedShops, getMarketplaceStats, listRecentProducts } from '#/lib/products'
 import { getSellerShopsIfSignedIn } from '#/lib/sell-onboarding'
@@ -21,17 +22,14 @@ function HomeError({ error }: ErrorComponentProps) {
   const isDev = import.meta.env.DEV
 
   return (
-    <div className='page-wrap px-4 py-20 text-center'>
+    <main className='page-wrap px-4 py-20 text-center'>
       <h1 className='display-title mb-4 text-3xl font-semibold text-text-primary'>
-        Failed to load marketplace
+        {m.checkout_error_generic()}
       </h1>
       <p className='mb-6 text-text-secondary'>
         {isDev ? (error instanceof Error ? error.message : String(error)) : m.error_unexpected()}
       </p>
-      <Link
-        to='/'
-        className='inline-block rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground'
-      >
+      <Link to='/' className={buttonVariants({ variant: 'primary', className: 'no-underline' })}>
         {m.error_go_home()}
       </Link>
       {isDev && error instanceof Error && error.stack && (
@@ -39,7 +37,7 @@ function HomeError({ error }: ErrorComponentProps) {
           {error.stack}
         </pre>
       )}
-    </div>
+    </main>
   )
 }
 

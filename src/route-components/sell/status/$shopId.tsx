@@ -1,6 +1,6 @@
 import { Link, useLoaderData, useRouter } from '@tanstack/react-router'
 import { AlertTriangle, Check, Clock, LockKeyhole, Store, WalletCards, X } from 'lucide-react'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import { m } from '#/paraglide/messages'
 import { launchApprovedShop } from '#/lib/sell-onboarding'
 import { FeedbackBanner } from '#/components/ui/FeedbackBanner'
@@ -195,11 +195,9 @@ export function ShopStatusRouteComponent() {
             <Link
               to='/sell/onboarding/$draftId'
               params={{ draftId: status.id }}
-              className='no-underline'
+              className={buttonVariants({ className: 'w-full no-underline sm:w-auto' })}
             >
-              <Button className='w-full sm:w-auto'>
-                {m.onboarding_status_changes_requested_cta()}
-              </Button>
+              {m.onboarding_status_changes_requested_cta()}
             </Link>
           )}
           {status.status === 'active' && (
@@ -207,26 +205,38 @@ export function ShopStatusRouteComponent() {
               <Link
                 to='/shops/$shopSlug'
                 params={{ shopSlug: status.slug }}
-                className='no-underline'
+                className={buttonVariants({ className: 'w-full no-underline sm:w-auto' })}
               >
-                <Button className='w-full sm:w-auto'>{m.onboarding_status_view_live_shop()}</Button>
+                {m.onboarding_status_view_live_shop()}
               </Link>
-              <Link to='/studio/$shopId' params={{ shopId: status.id }} className='no-underline'>
-                <Button variant='secondary' className='w-full sm:w-auto'>
-                  {m.onboarding_status_active_cta()}
-                </Button>
+              <Link
+                to='/studio/$shopId'
+                params={{ shopId: status.id }}
+                className={buttonVariants({
+                  variant: 'secondary',
+                  className: 'w-full no-underline sm:w-auto',
+                })}
+              >
+                {m.onboarding_status_active_cta()}
               </Link>
             </>
           )}
           {(status.status === 'rejected' || status.status === 'suspended') && (
-            <a href='mailto:support@eurtisan.eu' className='no-underline'>
-              <Button className='w-full sm:w-auto'>{m.onboarding_status_contact_support()}</Button>
+            <a
+              href='mailto:support@eurtisan.eu'
+              className={buttonVariants({ className: 'w-full no-underline sm:w-auto' })}
+            >
+              {m.onboarding_status_contact_support()}
             </a>
           )}
-          <Link to='/sell' className='no-underline'>
-            <Button variant='secondary' className='w-full sm:w-auto'>
-              {m.onboarding_back_to_hub()}
-            </Button>
+          <Link
+            to='/sell'
+            className={buttonVariants({
+              variant: 'secondary',
+              className: 'w-full no-underline sm:w-auto',
+            })}
+          >
+            {m.onboarding_back_to_hub()}
           </Link>
         </div>
       </section>

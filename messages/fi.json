@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "Maksua ei voitu käynnistää",
   "order_pending_initiation_failed_held": "Tuotteesi on varattu ajan {duration}. Yritä lähettää maksu uudelleen.",
   "order_pending_initiation_failed_expired": "Varastovarauksesi on vanhentunut. Kokoa ostoskorisi uudelleen jatkaaksesi.",
-  "order_pending_items_held": "Tuotteet varattu: {duration}"
+  "order_pending_items_held": "Tuotteet varattu: {duration}",
+  "order_number_copy": "Kopioi tilausnumero",
+  "order_number_copied": "Tilausnumero kopioitu"
 }

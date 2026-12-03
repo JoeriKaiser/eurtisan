@@ -2643,5 +2643,7 @@
   "order_pending_initiation_failed_title": "Platbu sa nepodarilo spustiť",
   "order_pending_initiation_failed_held": "Vaše položky sú rezervované po dobu {duration}. Skúste platbu odoslať znova.",
   "order_pending_initiation_failed_expired": "Vaša rezervácia zásob vypršala. Pre pokračovanie prosím znova zostavte košík.",
-  "order_pending_items_held": "Položky rezervované po dobu {duration}"
+  "order_pending_items_held": "Položky rezervované po dobu {duration}",
+  "order_number_copy": "Kopírovať číslo objednávky",
+  "order_number_copied": "Číslo objednávky skopírované"
 }

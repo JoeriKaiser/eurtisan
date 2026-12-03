@@ -2636,5 +2636,7 @@
   "order_pending_initiation_failed_title": "Neizdevās sākt maksājumu",
   "order_pending_initiation_failed_held": "Jūsu preces ir rezervētas uz {duration}. Lūdzu, mēģiniet iesniegt maksājumu vēlreiz.",
   "order_pending_initiation_failed_expired": "Jūsu krājumu rezervācija ir beigusies. Lūdzu, izveidojiet grozu no jauna, lai turpinātu.",
-  "order_pending_items_held": "Preces rezervētas uz {duration}"
+  "order_pending_items_held": "Preces rezervētas uz {duration}",
+  "order_number_copy": "Kopēt pasūtījuma numuru",
+  "order_number_copied": "Pasūtījuma numurs nokopēts"
 }

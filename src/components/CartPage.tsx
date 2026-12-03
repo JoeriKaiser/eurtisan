@@ -25,6 +25,7 @@ import { getCartDistinctItemCount, isCartEmpty } from '#/lib/cart-ui'
 import { getImageUrl } from '#/lib/image-url'
 import { formatPriceEUR } from '#/lib/pricing'
 import { m } from '#/paraglide/messages'
+import { localizeHref } from '#/paraglide/runtime'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import {
@@ -91,7 +92,7 @@ export default function CartPage({ cart: initialCart, showEmptyMessage }: CartPa
         const result = await authClient.signIn.anonymous()
         if (result.error) throw new Error(result.error.message)
       }
-      window.location.href = '/checkout'
+      window.location.href = localizeHref('/checkout')
     } catch {
       setOps((prev) => ({ ...prev, checkoutPending: false, checkoutError: true }))
     }

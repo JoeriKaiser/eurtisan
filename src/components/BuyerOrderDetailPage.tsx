@@ -20,8 +20,9 @@ import { useRef, useState } from 'react'
 import { useCountdown, useReservationCountdown } from '#/hooks/useCountdown'
 import { useAddToCart } from '#/lib/cart-hooks'
 import { rebuildCartFromOrder, retryPayment } from '#/lib/checkout'
+import { CopyOrderNumberButton } from '#/components/CopyOrderNumberButton'
 import { Badge } from '#/components/ui/badge'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import {
   Dialog,
   DialogBackdrop,
@@ -41,6 +42,7 @@ import { createReview } from '#/lib/reviews'
 import type { ReviewableItem } from '#/lib/reviews.server'
 import type { ReturnRequestSummary } from '#/lib/returns'
 import { getCarrierTrackingUrl } from '#/lib/shipping'
+import { isValidHttpUrl } from '#/lib/xss'
 import { m } from '#/paraglide/messages'
 
 function formatDate(date: Date): string {
@@ -50,16 +52,6 @@ function formatRemainingTime(seconds: number): string {
   const minutes = Math.floor(seconds / 60)
   const secs = seconds % 60
   return `${minutes}:${secs.toString().padStart(2, '0')}`
-}
-
-function isValidUrl(url: string | null): url is string {
-  if (!url) return false
-  try {
-    new URL(url)
-    return true
-  } catch {
-    return false
-  }
 }
 
 function formatCarrierName(carrier: string): string {
@@ -411,9 +403,12 @@ export default function BuyerOrderDetailPage({
             <h1 className='display-title text-2xl font-semibold text-text-primary sm:text-3xl'>
               {m.order_detail_title()}
             </h1>
-            <p className='mt-1 font-mono text-sm text-text-secondary'>
-              {m.orders_order_number()}: {order.orderNumber}
-            </p>
+            <div className='mt-1 flex items-center gap-1.5'>
+              <p className='font-mono text-sm text-text-secondary'>
+                {m.orders_order_number()}: {order.orderNumber}
+              </p>
+              <CopyOrderNumberButton orderNumber={order.orderNumber} />
+            </div>
           </div>
           <Badge variant={statusBadgeVariant(order.status)}>
             {getOrderStatusLabel(order.status)}
@@ -697,7 +692,7 @@ export default function BuyerOrderDetailPage({
                         {m.order_detail_tracking()}:{' '}
                         <span className='font-mono text-text-primary'>{shop.trackingNumber}</span>
                       </p>
-                      {isValidUrl(shop.trackingUrl) && (
+                      {isValidHttpUrl(shop.trackingUrl) && (
                         <a
                           href={shop.trackingUrl}
                           target='_blank'
@@ -819,12 +814,14 @@ export default function BuyerOrderDetailPage({
                         to='/orders/$platformOrderId/returns/new'
                         params={{ platformOrderId: order.id }}
                         search={{ shopOrderId: shop.shopOrderId }}
-                        className='no-underline'
+                        className={buttonVariants({
+                          variant: 'secondary',
+                          size: 'sm',
+                          className: 'min-h-11 no-underline',
+                        })}
                       >
-                        <Button variant='secondary' size='sm' className='min-h-11'>
-                          <Package size={15} aria-hidden='true' />
-                          {m.return_start_request()}
-                        </Button>
+                        <Package size={15} aria-hidden='true' />
+                        {m.return_start_request()}
                       </Link>
                     </div>
                   </div>
@@ -907,8 +904,11 @@ export default function BuyerOrderDetailPage({
           </div>
 
           <div className='mt-6 border-t border-border-default pt-6 text-center'>
-            <Link to='/category/all' className='no-underline'>
-              <Button size='lg'>{m.order_success_continue_shopping()}</Button>
+            <Link
+              to='/category/all'
+              className={buttonVariants({ size: 'lg', className: 'no-underline' })}
+            >
+              {m.order_success_continue_shopping()}
             </Link>
           </div>
         </div>

@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "Zahlung konnte nicht gestartet werden",
   "order_pending_initiation_failed_held": "Ihre Artikel sind noch für {duration} reserviert. Bitte senden Sie die Zahlung erneut ab.",
   "order_pending_initiation_failed_expired": "Ihre Bestandsreservierung ist abgelaufen. Bitte stellen Sie Ihren Warenkorb erneut zusammen.",
-  "order_pending_items_held": "Artikel reserviert für {duration}"
+  "order_pending_items_held": "Artikel reserviert für {duration}",
+  "order_number_copy": "Bestellnummer kopieren",
+  "order_number_copied": "Bestellnummer kopiert"
 }

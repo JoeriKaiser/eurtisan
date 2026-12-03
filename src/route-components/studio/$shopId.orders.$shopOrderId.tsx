@@ -1,6 +1,7 @@
 import { Link, useLoaderData, useParams, useRouter } from '@tanstack/react-router'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { useCallback, useState } from 'react'
+import { CopyOrderNumberButton } from '#/components/CopyOrderNumberButton'
 import ConfirmDialog from '#/components/ui/ConfirmDialog'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
@@ -78,16 +79,17 @@ export function ShopOrderDetailPage() {
       key: keyof typeof status,
       fn: () => Promise<T>,
       errorMessage?: string,
-    ): Promise<T | undefined> => {
+    ): Promise<{ ok: true; value: T } | { ok: false }> => {
       setStatus((prev) => ({ ...prev, [key]: true }))
       clearError()
       try {
         const result = await fn()
         router.invalidate()
-        return result
+        return { ok: true, value: result }
       } catch (err) {
         const message = await parseResponseError(err)
         setError(errorMessage || message)
+        return { ok: false }
       } finally {
         setStatus((prev) => ({ ...prev, [key]: false }))
       }
@@ -138,7 +140,11 @@ export function ShopOrderDetailPage() {
           },
         }),
       m.order_tracking_error(),
-    ).then(() => setTrackingForm((prev) => ({ ...prev, editing: false })))
+    ).then((result) => {
+      if (result.ok) {
+        setTrackingForm((prev) => ({ ...prev, editing: false }))
+      }
+    })
   }, [withLoading, shopOrderId, trackingForm.number, trackingForm.url])
 
   const handleResolveReview = useCallback(() => {
@@ -153,7 +159,11 @@ export function ShopOrderDetailPage() {
           },
         }),
       m.manual_review_resolve_error(),
-    ).then(() => setReviewDialog(false))
+    ).then((result) => {
+      if (result.ok) {
+        setReviewDialog(false)
+      }
+    })
   }, [withLoading, shopOrderId, review.resolution, review.reason])
 
   const canShip = ['paid', 'processing'].includes(currentStatus)
@@ -181,7 +191,12 @@ export function ShopOrderDetailPage() {
         <div className='mb-6 flex flex-wrap items-center justify-between gap-4'>
           <div>
             <h1 className='text-2xl font-semibold text-text-primary'>{m.studio_order_title()}</h1>
-            <p className='font-mono text-sm text-text-secondary'>{shopOrderId.slice(0, 8)}…</p>
+            <div className='mt-1 flex items-center gap-1.5'>
+              <p className='font-mono text-sm text-text-secondary'>
+                {order.platformOrderNumber ?? `${shopOrderId.slice(0, 8)}…`}
+              </p>
+              <CopyOrderNumberButton orderNumber={order.platformOrderNumber ?? shopOrderId} />
+            </div>
           </div>
           <Badge
             variant={statusBadgeVariant(currentStatus as OrderStatus)}

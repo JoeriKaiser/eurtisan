@@ -2643,5 +2643,7 @@
   "order_pending_initiation_failed_title": "Nepavyko pradėti mokėjimo",
   "order_pending_initiation_failed_held": "Jūsų prekės rezervuotos dar {duration}. Bandykite pateikti mokėjimą dar kartą.",
   "order_pending_initiation_failed_expired": "Jūsų atsargų rezervacija baigėsi. Norėdami tęsti, iš naujo sudarykite krepšelį.",
-  "order_pending_items_held": "Prekės rezervuotos dar {duration}"
+  "order_pending_items_held": "Prekės rezervuotos dar {duration}",
+  "order_number_copy": "Kopijuoti užsakymo numerį",
+  "order_number_copied": "Užsakymo numeris nukopijuotas"
 }

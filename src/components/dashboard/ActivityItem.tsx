@@ -47,7 +47,7 @@ export function ActivityItem({ item }: ActivityItemProps) {
 
   return (
     <div className='flex items-start gap-3 rounded-xl border border-border-default bg-surface-default p-4 transition hover:border-border-strong hover:bg-bg-inset'>
-      <div className='flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-amber-500/10 text-amber-500'>
+      <div className='flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-warning-subtle text-warning'>
         <Star size={18} aria-hidden='true' />
       </div>
       <div className='min-w-0 flex-1'>

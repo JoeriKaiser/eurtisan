@@ -228,4 +228,20 @@ describe('ShopOrderDetailPage', () => {
       expect(screen.getByText('Please enter a valid URL')).toBeDefined()
     })
   })
+
+  it('copies the studio order reference to clipboard with status feedback', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+
+    render(<ShopOrderDetailPage />)
+    fireEvent.click(screen.getByRole('button', { name: 'Copy order number' }))
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith('550e8400-e29b-41d4-a716-446655440001')
+      expect(screen.getByRole('button', { name: 'Order number copied' })).toBeDefined()
+    })
+  })
 })

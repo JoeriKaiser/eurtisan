@@ -2643,5 +2643,7 @@
   "order_pending_initiation_failed_title": "Nie udało się rozpocząć płatności",
   "order_pending_initiation_failed_held": "Twoje produkty są zarezerwowane przez {duration}. Spróbuj ponownie przesłać płatność.",
   "order_pending_initiation_failed_expired": "Rezerwacja zapasów wygasła. Odtwórz koszyk, aby kontynuować.",
-  "order_pending_items_held": "Produkty zarezerwowane przez {duration}"
+  "order_pending_items_held": "Produkty zarezerwowane przez {duration}",
+  "order_number_copy": "Kopiuj numer zamówienia",
+  "order_number_copied": "Numer zamówienia skopiowany"
 }

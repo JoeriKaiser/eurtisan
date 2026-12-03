@@ -1,6 +1,6 @@
 import { Link, Navigate, createFileRoute } from '@tanstack/react-router'
 import { Store } from 'lucide-react'
-import { Button } from '#/components/ui/button'
+import { buttonVariants } from '#/components/ui/button'
 import { getCreatorShops } from '#/lib/creator-dashboard'
 import { guardPrivilegedRole } from '#/lib/route-guards'
 import { m } from '#/paraglide/messages'
@@ -32,8 +32,11 @@ function Studio() {
           </h1>
           <p className='mx-auto max-w-md text-text-secondary'>{m.studio_no_shops_description()}</p>
           <div className='mt-6'>
-            <Link to='/sell' className='no-underline'>
-              <Button variant='primary'>{m.studio_no_shops_cta()}</Button>
+            <Link
+              to='/sell'
+              className={buttonVariants({ variant: 'primary', className: 'no-underline' })}
+            >
+              {m.studio_no_shops_cta()}
             </Link>
           </div>
         </div>

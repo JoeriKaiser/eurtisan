@@ -67,7 +67,8 @@ export function sanitizeRichText(input: string | null | undefined): string | nul
 
 const DANGEROUS_URL_SCHEMES = /^(javascript|data|vbscript):/i
 
-function isValidHttpUrl(url: string): boolean {
+export function isValidHttpUrl(url: string | null | undefined): url is string {
+  if (!url) return false
   try {
     const parsed = new URL(url)
     return parsed.protocol === 'http:' || parsed.protocol === 'https:'
