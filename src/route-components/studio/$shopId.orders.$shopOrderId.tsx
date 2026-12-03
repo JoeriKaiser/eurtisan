@@ -78,16 +78,17 @@ export function ShopOrderDetailPage() {
       key: keyof typeof status,
       fn: () => Promise<T>,
       errorMessage?: string,
-    ): Promise<T | undefined> => {
+    ): Promise<{ ok: true; value: T } | { ok: false }> => {
       setStatus((prev) => ({ ...prev, [key]: true }))
       clearError()
       try {
         const result = await fn()
         router.invalidate()
-        return result
+        return { ok: true, value: result }
       } catch (err) {
         const message = await parseResponseError(err)
         setError(errorMessage || message)
+        return { ok: false }
       } finally {
         setStatus((prev) => ({ ...prev, [key]: false }))
       }
@@ -138,7 +139,11 @@ export function ShopOrderDetailPage() {
           },
         }),
       m.order_tracking_error(),
-    ).then(() => setTrackingForm((prev) => ({ ...prev, editing: false })))
+    ).then((result) => {
+      if (result.ok) {
+        setTrackingForm((prev) => ({ ...prev, editing: false }))
+      }
+    })
   }, [withLoading, shopOrderId, trackingForm.number, trackingForm.url])
 
   const handleResolveReview = useCallback(() => {
@@ -153,7 +158,11 @@ export function ShopOrderDetailPage() {
           },
         }),
       m.manual_review_resolve_error(),
-    ).then(() => setReviewDialog(false))
+    ).then((result) => {
+      if (result.ok) {
+        setReviewDialog(false)
+      }
+    })
   }, [withLoading, shopOrderId, review.resolution, review.reason])
 
   const canShip = ['paid', 'processing'].includes(currentStatus)

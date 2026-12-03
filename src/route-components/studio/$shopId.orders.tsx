@@ -8,23 +8,23 @@ import { getOrderStatusLabel, statusBadgeVariant } from '#/lib/orders-ui'
 import type { OrderStatus } from '#/lib/orders.server'
 import { useLoaderData, useNavigate, useParams } from '@tanstack/react-router'
 
-const statusOptions: { value: '' | OrderStatus; label: string }[] = [
-  { value: '', label: m.orderStatus_all() },
-  { value: 'pending_payment', label: m.orderStatus_pending_payment() },
-  { value: 'paid', label: m.orderStatus_paid() },
-  { value: 'processing', label: m.orderStatus_processing() },
-  { value: 'shipped', label: m.orderStatus_shipped() },
-  { value: 'delivered', label: m.orderStatus_delivered() },
-  { value: 'completed', label: m.orderStatus_completed() },
-  { value: 'cancelled', label: m.orderStatus_cancelled() },
-  { value: 'refunded', label: m.orderStatus_refunded() },
-  { value: 'disputed', label: m.orderStatus_disputed() },
-]
-
 export function ShopOrdersPage() {
   const { shopId } = useParams({ from: '/studio/$shopId/orders/' })
   const { result, status, searchQuery } = useLoaderData({ from: '/studio/$shopId/orders/' })
   const navigate = useNavigate()
+
+  const statusOptions: { value: '' | OrderStatus; label: string }[] = [
+    { value: '', label: m.orderStatus_all() },
+    { value: 'pending_payment', label: m.orderStatus_pending_payment() },
+    { value: 'paid', label: m.orderStatus_paid() },
+    { value: 'processing', label: m.orderStatus_processing() },
+    { value: 'shipped', label: m.orderStatus_shipped() },
+    { value: 'delivered', label: m.orderStatus_delivered() },
+    { value: 'completed', label: m.orderStatus_completed() },
+    { value: 'cancelled', label: m.orderStatus_cancelled() },
+    { value: 'refunded', label: m.orderStatus_refunded() },
+    { value: 'disputed', label: m.orderStatus_disputed() },
+  ]
 
   const handleNavigate = useCallback(
     (updates: { status?: string; search?: string; page?: number }) => {

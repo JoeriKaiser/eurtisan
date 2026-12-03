@@ -61,12 +61,16 @@ export function WizardShell({ draftId, currentStep, saveIndicator, children }: P
   })
 
   const navigateToStep = useCallback(
-    async (stepPath: string) => {
-      allowNextNavigation.current = true
+    async (stepPath: string, options?: { bypassUnsavedGuard?: boolean }) => {
+      if (options?.bypassUnsavedGuard) {
+        allowNextNavigation.current = true
+      }
       try {
         await navigate({ to: `/sell/onboarding/$draftId/${stepPath}`, params: { draftId } })
       } finally {
-        allowNextNavigation.current = false
+        if (options?.bypassUnsavedGuard) {
+          allowNextNavigation.current = false
+        }
       }
     },
     [navigate, draftId],
@@ -86,7 +90,7 @@ export function WizardShell({ draftId, currentStep, saveIndicator, children }: P
       void trackEvent('seller_onboarding_stage_completed', { stage: activeStep })
       await router.invalidate()
       const next = SELL_ONBOARDING_STEPS.find((step) => step.id === activeStep + 1)
-      if (next) await navigateToStep(next.path)
+      if (next) await navigateToStep(next.path, { bypassUnsavedGuard: true })
     } catch {
       // The provider exposes a localized, actionable save error in the shell.
     } finally {
