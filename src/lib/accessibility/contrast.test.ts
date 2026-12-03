@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { createRootMeta } from '#/lib/seo'
 import { m } from '#/paraglide/messages'
 import { contrastRatio, type OklchColor } from './contrast'
 
@@ -55,7 +56,16 @@ describe('responsive and user-preference static contracts', () => {
   const wizardShell = readFileSync('src/components/sell/WizardShell.tsx', 'utf8')
 
   it('does not disable browser zoom and preserves narrow-layout text wrapping', () => {
-    expect(rootRoute).toContain('width=device-width, initial-scale=1')
+    const rootMeta = createRootMeta().meta
+    const viewportEntries = rootMeta.filter(
+      (entry): entry is { name: string; content: string } =>
+        'name' in entry && entry.name === 'viewport',
+    )
+
+    expect(rootRoute).toContain('createRootMeta()')
+    expect(viewportEntries).toEqual([
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+    ])
     expect(rootRoute).not.toMatch(/user-scalable\s*=\s*no|maximum-scale\s*=\s*1/i)
     expect(rootDocument).toContain('[overflow-wrap:anywhere]')
   })
