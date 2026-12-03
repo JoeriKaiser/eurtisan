@@ -2636,5 +2636,7 @@
   "order_pending_initiation_failed_title": "Plata nu a putut fi inițiată",
   "order_pending_initiation_failed_held": "Articolele tale sunt reținute pentru {duration}. Încearcă să retrimiți plata.",
   "order_pending_initiation_failed_expired": "Rezervarea de stoc a expirat. Te rugăm să refaci coșul pentru a continua.",
-  "order_pending_items_held": "Articole reținute pentru {duration}"
+  "order_pending_items_held": "Articole reținute pentru {duration}",
+  "order_number_copy": "Copiază numărul comenzii",
+  "order_number_copied": "Numărul comenzii a fost copiat"
 }

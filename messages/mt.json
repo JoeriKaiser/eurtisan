@@ -2650,5 +2650,7 @@
   "order_pending_initiation_failed_title": "Ma kienx possibbli li jinbeda l-ħlas",
   "order_pending_initiation_failed_held": "L-oġġetti tiegħek huma miżmuma għal {duration}. Jekk jogħġbok erġa' pprova ibgħat il-ħlas.",
   "order_pending_initiation_failed_expired": "Ir-riżerva tal-inventarju tiegħek skadiet. Jekk jogħġbok erġa' ibni l-karrettun tiegħek biex tkompli.",
-  "order_pending_items_held": "Oġġetti miżmuma għal {duration}"
+  "order_pending_items_held": "Oġġetti miżmuma għal {duration}",
+  "order_number_copy": "Ikkopja n-numru tal-ordni",
+  "order_number_copied": "Numru tal-ordni kkupjat"
 }

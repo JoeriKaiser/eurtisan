@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "Makset ei õnnestunud alustada",
   "order_pending_initiation_failed_held": "Teie kaubad on broneeritud {duration}. Palun proovige makse uuesti esitada.",
   "order_pending_initiation_failed_expired": "Teie laobroneering on aegunud. Jätkamiseks koostage ostukorv uuesti.",
-  "order_pending_items_held": "Kaubad on broneeritud {duration}"
+  "order_pending_items_held": "Kaubad on broneeritud {duration}",
+  "order_number_copy": "Kopeeri tellimuse number",
+  "order_number_copied": "Tellimuse number kopeeritud"
 }

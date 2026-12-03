@@ -37,6 +37,8 @@ vi.mock('#/paraglide/messages', () => ({
     orders_error: () => 'Failed to load orders. Please try again.',
     orders_order_id: () => 'Order',
     orders_order_number: () => 'Order number',
+    order_number_copy: () => 'Copy order number',
+    order_number_copied: () => 'Order number copied',
     orders_shop_count: ({ count }: { count: number }) =>
       `${count} ${count === 1 ? 'shop' : 'shops'}`,
     pagination_page_of: ({ page, totalPages }: { page: string; totalPages: string }) =>
@@ -1219,5 +1221,24 @@ describe('Order detail page', () => {
 
     render(<BuyerOrderDetailPage order={order} />)
     expect(screen.queryByRole('button', { name: 'Add to cart: Ceramic Mug' })).toBeNull()
+  })
+
+  it('copies the order number and announces confirmation via a status region', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+
+    const order = makeOrderDetail({ orderNumber: 'EUR-2026-COPY1' })
+    render(<BuyerOrderDetailPage order={order} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy order number' }))
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith('EUR-2026-COPY1')
+      expect(screen.getByRole('button', { name: 'Order number copied' })).toBeDefined()
+    })
+    expect(screen.getByRole('status').textContent).toBe('Order number copied')
   })
 })

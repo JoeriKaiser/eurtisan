@@ -2636,5 +2636,7 @@
   "order_pending_initiation_failed_title": "Impossibile avviare il pagamento",
   "order_pending_initiation_failed_held": "I tuoi articoli sono riservati per {duration}. Riprova a inviare il pagamento.",
   "order_pending_initiation_failed_expired": "La prenotazione della disponibilità è scaduta. Ricrea il carrello per continuare.",
-  "order_pending_items_held": "Articoli riservati per {duration}"
+  "order_pending_items_held": "Articoli riservati per {duration}",
+  "order_number_copy": "Copia numero ordine",
+  "order_number_copied": "Numero ordine copiato"
 }

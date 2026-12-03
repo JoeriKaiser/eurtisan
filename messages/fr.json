@@ -2630,5 +2630,7 @@
   "order_pending_initiation_failed_title": "Le paiement n'a pas pu être lancé",
   "order_pending_initiation_failed_held": "Vos articles sont réservés pendant {duration}. Veuillez relancer le paiement.",
   "order_pending_initiation_failed_expired": "Votre réservation de stock a expiré. Veuillez reconstituer votre panier pour continuer.",
-  "order_pending_items_held": "Articles réservés pendant {duration}"
+  "order_pending_items_held": "Articles réservés pendant {duration}",
+  "order_number_copy": "Copier le numéro de commande",
+  "order_number_copied": "Numéro de commande copié"
 }

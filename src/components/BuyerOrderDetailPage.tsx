@@ -20,6 +20,7 @@ import { useRef, useState } from 'react'
 import { useCountdown, useReservationCountdown } from '#/hooks/useCountdown'
 import { useAddToCart } from '#/lib/cart-hooks'
 import { rebuildCartFromOrder, retryPayment } from '#/lib/checkout'
+import { CopyOrderNumberButton } from '#/components/CopyOrderNumberButton'
 import { Badge } from '#/components/ui/badge'
 import { Button, buttonVariants } from '#/components/ui/button'
 import {
@@ -402,9 +403,12 @@ export default function BuyerOrderDetailPage({
             <h1 className='display-title text-2xl font-semibold text-text-primary sm:text-3xl'>
               {m.order_detail_title()}
             </h1>
-            <p className='mt-1 font-mono text-sm text-text-secondary'>
-              {m.orders_order_number()}: {order.orderNumber}
-            </p>
+            <div className='mt-1 flex items-center gap-1.5'>
+              <p className='font-mono text-sm text-text-secondary'>
+                {m.orders_order_number()}: {order.orderNumber}
+              </p>
+              <CopyOrderNumberButton orderNumber={order.orderNumber} />
+            </div>
           </div>
           <Badge variant={statusBadgeVariant(order.status)}>
             {getOrderStatusLabel(order.status)}

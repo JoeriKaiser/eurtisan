@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "Betalingen kunne ikke startes",
   "order_pending_initiation_failed_held": "Dine varer er reserveret i {duration}. Prøv venligst at gennemføre betalingen igen.",
   "order_pending_initiation_failed_expired": "Din lagerreservation er udløbet. Genopbyg venligst din kurv for at fortsætte.",
-  "order_pending_items_held": "Varer reserveret i {duration}"
+  "order_pending_items_held": "Varer reserveret i {duration}",
+  "order_number_copy": "Kopiér ordrenummer",
+  "order_number_copied": "Ordrenummer kopieret"
 }

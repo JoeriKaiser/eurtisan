@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "Плащането не можа да бъде стартирано",
   "order_pending_initiation_failed_held": "Артикулите ви са запазени за {duration}. Моля, опитайте да изпратите плащането отново.",
   "order_pending_initiation_failed_expired": "Резервацията на наличността ви изтече. Моля, попълнете количката си отново, за да продължите.",
-  "order_pending_items_held": "Артикулите са запазени за {duration}"
+  "order_pending_items_held": "Артикулите са запазени за {duration}",
+  "order_number_copy": "Копиране на номера на поръчката",
+  "order_number_copied": "Номерът на поръчката е копиран"
 }

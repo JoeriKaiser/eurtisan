@@ -1,6 +1,7 @@
 import { Link, useLoaderData, useParams, useRouter } from '@tanstack/react-router'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { useCallback, useState } from 'react'
+import { CopyOrderNumberButton } from '#/components/CopyOrderNumberButton'
 import ConfirmDialog from '#/components/ui/ConfirmDialog'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
@@ -190,7 +191,12 @@ export function ShopOrderDetailPage() {
         <div className='mb-6 flex flex-wrap items-center justify-between gap-4'>
           <div>
             <h1 className='text-2xl font-semibold text-text-primary'>{m.studio_order_title()}</h1>
-            <p className='font-mono text-sm text-text-secondary'>{shopOrderId.slice(0, 8)}…</p>
+            <div className='mt-1 flex items-center gap-1.5'>
+              <p className='font-mono text-sm text-text-secondary'>
+                {order.platformOrderNumber ?? `${shopOrderId.slice(0, 8)}…`}
+              </p>
+              <CopyOrderNumberButton orderNumber={order.platformOrderNumber ?? shopOrderId} />
+            </div>
           </div>
           <Badge
             variant={statusBadgeVariant(currentStatus as OrderStatus)}

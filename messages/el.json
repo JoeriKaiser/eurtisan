@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "Δεν ήταν δυνατή η έναρξη της πληρωμής",
   "order_pending_initiation_failed_held": "Τα είδη σας δεσμεύονται για {duration}. Παρακαλούμε δοκιμάστε ξανά την πληρωμή.",
   "order_pending_initiation_failed_expired": "Η κράτηση αποθέματος έληξε. Παρακαλούμε συνθέστε ξανά το καλάθι σας για να συνεχίσετε.",
-  "order_pending_items_held": "Τα είδη δεσμεύονται για {duration}"
+  "order_pending_items_held": "Τα είδη δεσμεύονται για {duration}",
+  "order_number_copy": "Αντιγραφή αριθμού παραγγελίας",
+  "order_number_copied": "Ο αριθμός παραγγελίας αντιγράφηκε"
 }

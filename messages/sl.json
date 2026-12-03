@@ -2643,5 +2643,7 @@
   "order_pending_initiation_failed_title": "Plačila ni bilo mogoče začeti",
   "order_pending_initiation_failed_held": "Vaši izdelki so rezervirani še {duration}. Poskusite znova oddati plačilo.",
   "order_pending_initiation_failed_expired": "Vaša rezervacija zaloge je potekla. Za nadaljevanje znova sestavite košarico.",
-  "order_pending_items_held": "Izdelki rezervirani še {duration}"
+  "order_pending_items_held": "Izdelki rezervirani še {duration}",
+  "order_number_copy": "Kopiraj številko naročila",
+  "order_number_copied": "Številka naročila kopirana"
 }

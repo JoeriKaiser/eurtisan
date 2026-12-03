@@ -2629,5 +2629,7 @@
   "order_pending_initiation_failed_title": "Betalningen kunde inte startas",
   "order_pending_initiation_failed_held": "Dina varor hålls i {duration}. Försök att skicka betalningen igen.",
   "order_pending_initiation_failed_expired": "Din lagerreservation har gått ut. Bygg om din varukorg för att fortsätta.",
-  "order_pending_items_held": "Varor hålls i {duration}"
+  "order_pending_items_held": "Varor hålls i {duration}",
+  "order_number_copy": "Kopiera ordernummer",
+  "order_number_copied": "Ordernummer kopierat"
 }

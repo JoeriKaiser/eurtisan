@@ -2530,5 +2530,7 @@
   "order_pending_initiation_failed_title": "f3415672d3b7",
   "order_pending_initiation_failed_held": "22a3fb712f9c",
   "order_pending_initiation_failed_expired": "4a7fbd85da94",
-  "order_pending_items_held": "cf5824bba6bd"
+  "order_pending_items_held": "cf5824bba6bd",
+  "order_number_copy": "4285dad1a74a",
+  "order_number_copied": "b73a7952dbbb"
 }
