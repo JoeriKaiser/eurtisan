@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Search, Store, Tags } from 'lucide-react'
 import { Button, buttonVariants } from '#/components/ui/button'
 import { m } from '#/paraglide/messages'
+import { localizeHref } from '#/paraglide/runtime'
 
 export interface NotFoundPageProps {
   title?: string
@@ -32,7 +33,7 @@ export function NotFoundPage({ title, description, showBack = true }: NotFoundPa
       return
     }
     if (typeof window !== 'undefined') {
-      window.location.href = '/'
+      window.location.href = localizeHref('/')
     }
   }
 

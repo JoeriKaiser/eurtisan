@@ -12,7 +12,7 @@ import { ShopPending } from '#/route-components/shops/$shopSlug.pending'
 
 const shopSearchSchema = z.object({
   page: z.coerce.number().int().min(1).optional().catch(undefined),
-  search: z.string().max(255).optional(),
+  search: z.string().max(255).optional().catch(undefined),
   // Every browsing filter lives in the URL, so a filtered storefront is
   // linkable and the back button works. Each one catches rather than throws: a
   // hand-edited or truncated URL should degrade to the default view, not to an
