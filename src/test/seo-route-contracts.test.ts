@@ -161,6 +161,10 @@ describe('SEO & Document Head Metadata Contracts', () => {
       expect(sellHubSource).toContain('createUtilityMeta')
       expect(sellHubSource).toContain('m.seller_hub_title()')
       expect(sellHubSource).toContain('m.seller_hub_description()')
+
+      const guestOrderAccessSource = readFileSync('src/routes/guest-order-access.tsx', 'utf8')
+      expect(guestOrderAccessSource).toContain('createUtilityMeta')
+      expect(guestOrderAccessSource).toContain('head:')
     })
 
     it('private layouts define createPrivateLayoutMeta', () => {
@@ -174,13 +178,16 @@ describe('SEO & Document Head Metadata Contracts', () => {
       expect(studioLayoutSource).toContain('head:')
     })
 
-    it('serves /robots.txt and /sitemap.xml without static public/robots.txt shadowing', () => {
+    it('serves /robots.txt, /sitemap.xml, and /llms.txt without static public shadowing', () => {
       const robotsSource = readFileSync('src/routes/robots[.]txt.ts', 'utf8')
       const sitemapSource = readFileSync('src/routes/sitemap[.]xml.ts', 'utf8')
+      const llmsSource = readFileSync('src/routes/llms[.]txt.ts', 'utf8')
 
       expect(robotsSource).toContain("createFileRoute('/robots.txt')")
       expect(sitemapSource).toContain("createFileRoute('/sitemap.xml')")
+      expect(llmsSource).toContain("createFileRoute('/llms.txt')")
       expect(existsSync('public/robots.txt')).toBe(false)
+      expect(existsSync('public/llms.txt')).toBe(false)
     })
   })
 })

@@ -20,6 +20,7 @@ import { Route as ForbiddenRouteImport } from './routes/forbidden'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GuestOrderAccessRouteImport } from './routes/guest-order-access'
 import { Route as ImprintRouteImport } from './routes/imprint'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MollieMockOauthRouteImport } from './routes/mollie-mock-oauth'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OrdersRouteImport } from './routes/orders'
@@ -179,6 +180,11 @@ const GuestOrderAccessRoute = GuestOrderAccessRouteImport.update({
 const ImprintRoute = ImprintRouteImport.update({
   id: '/imprint',
   path: '/imprint',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MollieMockOauthRoute = MollieMockOauthRouteImport.update({
@@ -745,6 +751,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/guest-order-access': typeof GuestOrderAccessRoute
   '/imprint': typeof ImprintRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mollie-mock-oauth': typeof MollieMockOauthRoute
   '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRouteWithChildren
@@ -860,6 +867,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/guest-order-access': typeof GuestOrderAccessRoute
   '/imprint': typeof ImprintRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mollie-mock-oauth': typeof MollieMockOauthRoute
   '/notifications': typeof NotificationsRoute
   '/privacy': typeof PrivacyRoute
@@ -967,6 +975,7 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/guest-order-access': typeof GuestOrderAccessRoute
   '/imprint': typeof ImprintRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mollie-mock-oauth': typeof MollieMockOauthRoute
   '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRouteWithChildren
@@ -1087,6 +1096,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/guest-order-access'
     | '/imprint'
+    | '/llms.txt'
     | '/mollie-mock-oauth'
     | '/notifications'
     | '/orders'
@@ -1202,6 +1212,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/guest-order-access'
     | '/imprint'
+    | '/llms.txt'
     | '/mollie-mock-oauth'
     | '/notifications'
     | '/privacy'
@@ -1308,6 +1319,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/guest-order-access'
     | '/imprint'
+    | '/llms.txt'
     | '/mollie-mock-oauth'
     | '/notifications'
     | '/orders'
@@ -1427,6 +1439,7 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   GuestOrderAccessRoute: typeof GuestOrderAccessRoute
   ImprintRoute: typeof ImprintRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MollieMockOauthRoute: typeof MollieMockOauthRoute
   NotificationsRoute: typeof NotificationsRoute
   OrdersRoute: typeof OrdersRouteWithChildren
@@ -1549,6 +1562,13 @@ declare module '@tanstack/react-router' {
       path: '/imprint'
       fullPath: '/imprint'
       preLoaderRoute: typeof ImprintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mollie-mock-oauth': {
@@ -2605,6 +2625,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   GuestOrderAccessRoute: GuestOrderAccessRoute,
   ImprintRoute: ImprintRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MollieMockOauthRoute: MollieMockOauthRoute,
   NotificationsRoute: NotificationsRoute,
   OrdersRoute: OrdersRouteWithChildren,
