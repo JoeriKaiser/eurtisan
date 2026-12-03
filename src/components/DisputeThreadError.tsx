@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ShieldAlert } from 'lucide-react'
-import { Button } from '#/components/ui/button'
+import { buttonVariants } from '#/components/ui/button'
 import { m } from '#/paraglide/messages'
 
 export function DisputeThreadError({ error }: { error: unknown; reset?: () => void }) {
@@ -27,8 +27,11 @@ export function DisputeThreadError({ error }: { error: unknown; reset?: () => vo
         <p className='mb-8 text-sm text-text-secondary'>
           {error instanceof Error ? error.message : String(error)}
         </p>
-        <Link to='/orders' className='inline-block no-underline'>
-          <Button variant='secondary'>{m.orders_back_to_list()}</Button>
+        <Link
+          to='/orders'
+          className={buttonVariants({ variant: 'secondary', className: 'no-underline' })}
+        >
+          {m.orders_back_to_list()}
         </Link>
       </div>
     </main>

@@ -331,9 +331,8 @@ describe('OrderSuccessPage', () => {
       render(<OrderSuccessPage order={makeOrder('cancelled')} />)
       const link = screen.getByRole('link', { name: 'Continue shopping' })
       expect(link).toBeDefined()
-      const button = link.querySelector('button')
-      expect(button).not.toBeNull()
-      expect(button?.className.includes('bg-surface-default')).toBe(true)
+      expect(link.querySelector('button')).toBeNull()
+      expect(link.className.includes('bg-surface-default')).toBe(true)
     })
 
     it('renders rebuild cart, contact support and view order buttons when cancelled', () => {

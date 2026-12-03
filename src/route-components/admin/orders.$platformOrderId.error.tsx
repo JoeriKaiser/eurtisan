@@ -1,6 +1,6 @@
 import { AlertTriangle } from 'lucide-react'
 import { Link, type ErrorComponentProps } from '@tanstack/react-router'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import { m } from '#/paraglide/messages'
 
 export function AdminOrderDetailError({ error, reset }: ErrorComponentProps) {
@@ -19,8 +19,11 @@ export function AdminOrderDetailError({ error, reset }: ErrorComponentProps) {
             {m.admin_orders_error_retry()}
           </Button>
         )}
-        <Link to='/admin/orders' className='no-underline'>
-          <Button variant='secondary'>{m.admin_orders_back_to_list()}</Button>
+        <Link
+          to='/admin/orders'
+          className={buttonVariants({ variant: 'secondary', className: 'no-underline' })}
+        >
+          {m.admin_orders_back_to_list()}
         </Link>
       </div>
     </div>

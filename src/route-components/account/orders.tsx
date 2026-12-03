@@ -1,7 +1,7 @@
 import { Link, useLoaderData, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Badge } from '#/components/ui/badge'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import { formatDateLong } from '#/lib/format-date'
 import { getOrderStatusLabel, statusBadgeVariant } from '#/lib/orders-ui'
 import { formatPriceEUR } from '#/lib/pricing'
@@ -35,8 +35,11 @@ export function AccountOrders() {
         {orders.length === 0 ? (
           <div className='py-12 text-center'>
             <p className='text-text-secondary'>{m.orders_empty()}</p>
-            <Link to='/category/all' className='mt-4 inline-block no-underline'>
-              <Button variant='secondary'>{m.shop_browse_marketplace()}</Button>
+            <Link
+              to='/category/all'
+              className={buttonVariants({ variant: 'secondary', className: 'mt-4 no-underline' })}
+            >
+              {m.shop_browse_marketplace()}
             </Link>
           </div>
         ) : (

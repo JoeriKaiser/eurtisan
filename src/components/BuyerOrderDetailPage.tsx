@@ -21,7 +21,7 @@ import { useCountdown, useReservationCountdown } from '#/hooks/useCountdown'
 import { useAddToCart } from '#/lib/cart-hooks'
 import { rebuildCartFromOrder, retryPayment } from '#/lib/checkout'
 import { Badge } from '#/components/ui/badge'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import {
   Dialog,
   DialogBackdrop,
@@ -810,12 +810,14 @@ export default function BuyerOrderDetailPage({
                         to='/orders/$platformOrderId/returns/new'
                         params={{ platformOrderId: order.id }}
                         search={{ shopOrderId: shop.shopOrderId }}
-                        className='no-underline'
+                        className={buttonVariants({
+                          variant: 'secondary',
+                          size: 'sm',
+                          className: 'min-h-11 no-underline',
+                        })}
                       >
-                        <Button variant='secondary' size='sm' className='min-h-11'>
-                          <Package size={15} aria-hidden='true' />
-                          {m.return_start_request()}
-                        </Button>
+                        <Package size={15} aria-hidden='true' />
+                        {m.return_start_request()}
                       </Link>
                     </div>
                   </div>
@@ -898,8 +900,11 @@ export default function BuyerOrderDetailPage({
           </div>
 
           <div className='mt-6 border-t border-border-default pt-6 text-center'>
-            <Link to='/category/all' className='no-underline'>
-              <Button size='lg'>{m.order_success_continue_shopping()}</Button>
+            <Link
+              to='/category/all'
+              className={buttonVariants({ size: 'lg', className: 'no-underline' })}
+            >
+              {m.order_success_continue_shopping()}
             </Link>
           </div>
         </div>

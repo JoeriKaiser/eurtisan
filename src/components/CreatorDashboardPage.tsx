@@ -3,7 +3,7 @@ import { AlertTriangle, Package, Settings, ShoppingBag, Store, TrendingUp } from
 import type { CreatorActivity, CreatorDashboardStats, CreatorShop } from '#/lib/creator-dashboard'
 import { formatPriceEUR } from '#/lib/pricing'
 import { m } from '#/paraglide/messages'
-import { Button } from './ui/button'
+import { buttonVariants } from './ui/button'
 import { StatCard } from './dashboard/StatCard'
 import { QuickActionButton } from './dashboard/QuickActionButton'
 import { ActivityItem } from './dashboard/ActivityItem'
@@ -38,8 +38,11 @@ export function CreatorDashboardPage({ stats, activity, shops }: CreatorDashboar
               {m.creator_no_shops_description()}
             </p>
             <div className='mt-6'>
-              <Link to='/sell' className='no-underline'>
-                <Button variant='primary'>{m.creator_no_shops_cta()}</Button>
+              <Link
+                to='/sell'
+                className={buttonVariants({ variant: 'primary', className: 'no-underline' })}
+              >
+                {m.creator_no_shops_cta()}
               </Link>
             </div>
           </div>
