@@ -532,7 +532,7 @@ export function Step7Listing() {
                 id='listing-sold-by'
                 value={form.soldBy}
                 onChange={(event) => updateField(3, 'soldBy', event.target.value)}
-                className='mt-1 w-full rounded-lg border border-border-default bg-surface-default px-3 py-2 text-sm text-text-primary focus:border-accent-primary focus:outline-none'
+                className='mt-1 w-full rounded-lg border border-border-default bg-surface-default px-3 py-2 text-sm text-text-primary focus-visible:border-accent-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary/20'
               >
                 <option value=''>{m.creator_product_new_category_none()}</option>
                 <option value='weight'>{m.unit_price_basis_weight()}</option>

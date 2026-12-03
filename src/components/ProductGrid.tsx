@@ -12,6 +12,8 @@ export interface ProductGridProps {
   onPageChange?: (page: number) => void
   /** Forwarded to each `ProductCard`. */
   sharedImageTransition?: boolean
+  /** Heading level for product card titles. Defaults to `h3`. */
+  headingLevel?: 'h2' | 'h3'
 }
 
 export default function ProductGrid({
@@ -22,6 +24,7 @@ export default function ProductGrid({
   totalPages,
   onPageChange,
   sharedImageTransition = true,
+  headingLevel = 'h3',
 }: ProductGridProps) {
   if (isLoading) {
     return (
@@ -70,6 +73,7 @@ export default function ProductGrid({
             product={product}
             imageUrl={product.imageUrl ?? null}
             sharedImageTransition={sharedImageTransition}
+            headingLevel={headingLevel}
           />
         ))}
       </div>
