@@ -41,6 +41,7 @@ import { createReview } from '#/lib/reviews'
 import type { ReviewableItem } from '#/lib/reviews.server'
 import type { ReturnRequestSummary } from '#/lib/returns'
 import { getCarrierTrackingUrl } from '#/lib/shipping'
+import { isValidHttpUrl } from '#/lib/xss'
 import { m } from '#/paraglide/messages'
 
 function formatDate(date: Date): string {
@@ -50,16 +51,6 @@ function formatRemainingTime(seconds: number): string {
   const minutes = Math.floor(seconds / 60)
   const secs = seconds % 60
   return `${minutes}:${secs.toString().padStart(2, '0')}`
-}
-
-function isValidUrl(url: string | null): url is string {
-  if (!url) return false
-  try {
-    new URL(url)
-    return true
-  } catch {
-    return false
-  }
 }
 
 function formatCarrierName(carrier: string): string {
@@ -697,7 +688,7 @@ export default function BuyerOrderDetailPage({
                         {m.order_detail_tracking()}:{' '}
                         <span className='font-mono text-text-primary'>{shop.trackingNumber}</span>
                       </p>
-                      {isValidUrl(shop.trackingUrl) && (
+                      {isValidHttpUrl(shop.trackingUrl) && (
                         <a
                           href={shop.trackingUrl}
                           target='_blank'

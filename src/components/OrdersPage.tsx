@@ -73,14 +73,14 @@ export function OrdersPage({
                               variant={statusBadgeVariant(shop.status)}
                               className='text-[10px]'
                             >
-                              {shop.shopName}: {shop.status}
+                              {shop.shopName}: {getOrderStatusLabel(shop.status)}
                             </Badge>
                           ))}
                         </div>
                       )}
                     </div>
                     <div className='flex items-center gap-3 sm:text-right'>
-                      <span className='text-base font-semibold text-text-primary'>
+                      <span className='text-base font-semibold text-text-primary tabular-nums'>
                         {formatPriceEUR(order.totalCents)}
                       </span>
                       <Badge variant={statusBadgeVariant(order.status)}>

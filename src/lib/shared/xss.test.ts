@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   hasDangerousContent,
   hasHtmlTags,
+  isValidHttpUrl,
   sanitizeRichText,
   validatePlainText,
   validateTrackingUrl,
@@ -176,5 +177,21 @@ describe('validateTrackingUrl', () => {
   it('throws 400 for non-URL input', () => {
     expect(() => validateTrackingUrl('not-a-url')).toThrow()
     expect(() => validateTrackingUrl('ftp://track.example.com/123')).toThrow()
+  })
+})
+
+describe('isValidHttpUrl', () => {
+  it('accepts http and https URLs', () => {
+    expect(isValidHttpUrl('https://tracking.example.com/123')).toBe(true)
+    expect(isValidHttpUrl('http://tracking.example.com/123')).toBe(true)
+  })
+
+  it('rejects javascript, data, ftp, and nullish URLs', () => {
+    expect(isValidHttpUrl('javascript:alert(1)')).toBe(false)
+    expect(isValidHttpUrl('data:text/html,<script>alert(1)</script>')).toBe(false)
+    expect(isValidHttpUrl('ftp://tracking.example.com/123')).toBe(false)
+    expect(isValidHttpUrl(null)).toBe(false)
+    expect(isValidHttpUrl(undefined)).toBe(false)
+    expect(isValidHttpUrl('')).toBe(false)
   })
 })

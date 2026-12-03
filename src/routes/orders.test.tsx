@@ -255,6 +255,31 @@ describe('Orders list page', () => {
     expect(screen.getByText('€25.00')).toBeDefined()
   })
 
+  it('renders localized status labels for multi-shop order badges', () => {
+    const orders = [
+      makeOrderListItem({
+        shopCount: 2,
+        shopSummary: [
+          { shopId: 's1', shopName: 'Clay Studio', status: 'pending_payment' },
+          { shopId: 's2', shopName: 'Loom House', status: 'manual_review' },
+        ],
+      }),
+    ]
+    render(
+      <OrdersPage
+        orders={orders}
+        total={1}
+        page={1}
+        totalPages={1}
+        onPageChange={() => {}}
+        isNavigating={false}
+      />,
+    )
+    expect(screen.getByText('Clay Studio: Pending payment')).toBeDefined()
+    expect(screen.getByText('Loom House: Manual review')).toBeDefined()
+    expect(screen.queryByText(/pending_payment/)).toBeNull()
+  })
+
   it('renders empty state', () => {
     render(
       <OrdersPage
@@ -290,8 +315,8 @@ describe('Orders list page', () => {
         isNavigating={false}
       />,
     )
-    expect(screen.getByText('Shop A: paid')).toBeDefined()
-    expect(screen.getByText('Shop B: shipped')).toBeDefined()
+    expect(screen.getByText('Shop A: Paid')).toBeDefined()
+    expect(screen.getByText('Shop B: Shipped')).toBeDefined()
   })
 
   it('pluralizes the shop count label', () => {
