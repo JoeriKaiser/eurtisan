@@ -1,7 +1,19 @@
 # Caddy reverse proxy configuration
 # Domain is injected via the CADDY_DOMAIN environment variable
+{
+	# Provision RSA 4096 leaf certificates instead of Caddy's default ECDSA P-256
+	# as an interim hedge until Let's Encrypt post-quantum certificates ship.
+	key_type rsa4096
+}
 
 {$CADDY_DOMAIN} {
+	# Enforce TLS 1.3 so clients cannot be downgraded to classical-only TLS 1.2.
+	# Leave curves unset so Go's runtime keeps its post-quantum hybrid defaults
+	# (X25519MLKEM768, SecP384r1MLKEM1024).
+	tls {
+		protocols tls1.3
+	}
+
 	# Compression: gzip and zstd are included in the official Caddy image.
 	# Brotli is intentionally omitted because it requires a third-party plugin.
 	encode gzip zstd
